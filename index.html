@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#43301f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="疗愈电台" />
+    <title>疗愈电台 · Healing Radio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --cream:#f5efe4;
+        --cream-2:#efe6d3;
+        --paper:#faf5ea;
+        --ink:#3d2c1c;
+        --ink-soft:#6d5843;
+        --ink-faint:#96836c;
+        --walnut:#5b3f2a;
+        --walnut-deep:#43301f;
+        --brass:#b98a3e;
+        --brass-light:#dcb264;
+        --brass-deep:#8f6524;
+        --sage:#7d8c6f;
+        --sage-deep:#5c6b4e;
+        --line:#ddd0b8;
+        --danger:#a8542f;
+        --shadow-soft:0 10px 30px rgba(67,48,31,.16);
+      }
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% -10%, #f3e7cd 0%, transparent 55%),
+          radial-gradient(90% 50% at 85% 110%, #e3d2b2 0%, transparent 60%),
+          linear-gradient(168deg,#e9dcc2 0%,#dfcda9 52%,#d3bd96 100%);
+        min-height:100vh;
+      }
+      /* ---------- 机身 ---------- */
+      .radio{
+        max-width:480px;margin:0 auto;
+        padding:0 0 132px;
+      }
+      .cabinet{
+        position:relative;
+        margin:14px 12px 0;
+        border-radius:26px;
+        padding:10px;
+        background:
+          linear-gradient(100deg, transparent 22%, rgba(255,236,200,.08) 42%, transparent 60%),
+          radial-gradient(130px 30px at 16% 20%, rgba(38,20,6,.20), transparent 70%),
+          radial-gradient(170px 36px at 85% 66%, rgba(38,20,6,.17), transparent 70%),
+          radial-gradient(90px 22px at 52% 90%, rgba(255,226,170,.07), transparent 70%),
+          repeating-linear-gradient(93deg, rgba(0,0,0,.055) 0 2px, transparent 2px 9px),
+          repeating-linear-gradient(88deg, rgba(255,235,200,.05) 0 1px, transparent 1px 14px),
+          repeating-linear-gradient(91deg, rgba(0,0,0,.03) 0 7px, transparent 7px 26px),
+          linear-gradient(155deg,#6d4c30 0%,#5b3f2a 38%,#4c3320 72%,#5a3d27 100%);
+        box-shadow:
+          inset 0 2px 3px rgba(255,226,180,.4),
+          inset 0 -3px 6px rgba(0,0,0,.45),
+          inset 2px 0 4px rgba(255,226,180,.12),
+          inset -2px 0 4px rgba(0,0,0,.3),
+          0 24px 44px rgba(67,48,31,.35),
+          0 4px 10px rgba(67,48,31,.25),
+          0 40px 70px rgba(67,48,31,.16);
+      }
+      .panel{
+        position:relative;isolation:isolate;
+        border-radius:18px;
+        background:
+          radial-gradient(140% 90% at 50% 0%, #fbf6ea 0%, var(--cream) 55%, var(--cream-2) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255,255,255,.9),
+          inset 0 -8px 18px rgba(146,116,72,.14),
+          inset 0 0 0 1px rgba(120,92,55,.18);
+        padding:16px 16px 16px;
+        overflow:hidden;
+      }
+      /* ---------- 顶部 ---------- */
+      .brand{text-align:center;padding:2px 0 4px}
+      .screw{width:9px;height:9px;border-radius:50%;position:relative;
+        background:
+          radial-gradient(circle at 34% 28%, rgba(255,246,214,.95), rgba(255,246,214,0) 52%),
+          radial-gradient(circle at 50% 50%,#e8c887,#a97c33 62%,#7c5a20);
+        box-shadow:inset 0 -1px 2px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.5),0 1px 1px rgba(255,255,255,.6)}
+      .screw::before{content:"";position:absolute;left:1.5px;right:1.5px;top:50%;height:1.3px;margin-top:-.65px;border-radius:1px;background:rgba(58,38,8,.68);box-shadow:0 1px 0 rgba(255,240,200,.35)}
+      .screw::after{content:"";position:absolute;top:1.5px;bottom:1.5px;left:50%;width:1.3px;margin-left:-.65px;border-radius:1px;background:rgba(58,38,8,.68)}
+      .brand h1{
+        margin:0;font-family:"Noto Serif SC",serif;font-weight:700;
+        font-size:30px;letter-spacing:.22em;text-indent:.22em;color:var(--walnut-deep);
+        text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 1px rgba(67,48,31,.22);
+      }
+      .brand .en{
+        font-family:"Cormorant Garamond",serif;font-style:italic;
+        font-size:14.5px;letter-spacing:.34em;text-indent:.34em;color:var(--brass-deep);
+        margin-top:3px;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.65);
+      }
+      .brand .rule{display:flex;align-items:center;gap:10px;margin:12px 6px 0}
+      .brand .rule::before,.brand .rule::after{content:"";flex:1;height:1px;
+        background:linear-gradient(90deg,transparent,var(--brass) 30%,var(--brass) 70%,transparent);opacity:.65}
+      .brand .rule span{width:6px;height:6px;transform:rotate(45deg);background:var(--brass);
+        box-shadow:0 0 0 2px rgba(185,138,62,.25)}
+      /* 液晶显示屏 */
+      .lcd{
+        margin:10px 2px 0;border-radius:12px;padding:7px;position:relative;
+        background:linear-gradient(180deg,#3b362c,#221e17 55%,#2d2820);
+        box-shadow:
+          inset 0 1px 0 rgba(255,240,205,.30),
+          inset 0 -2px 4px rgba(0,0,0,.65),
+          inset 0 0 0 1px rgba(0,0,0,.55),
+          0 2px 6px rgba(93,66,38,.28);
+      }
+      .lcd-screen{
+        position:relative;border-radius:7px;overflow:hidden;padding:9px 12px 8px;color:#1d2f1e;
+        font-family:"Share Tech Mono","Courier New",monospace;
+        background:
+          radial-gradient(120% 95% at 50% 0%, rgba(255,255,240,.32), transparent 55%),
+          linear-gradient(180deg,#b0c5a6,#9ab491 55%,#8aa984);
+        box-shadow:
+          inset 0 2px 8px rgba(18,38,20,.55),
+          inset 0 -1px 0 rgba(240,255,230,.35),
+          inset 0 0 24px rgba(28,58,30,.28);
+        transition:background .6s ease,box-shadow .6s ease;
+      }
+      .lcd.playing .lcd-screen{
+        background:
+          radial-gradient(120% 95% at 50% 0%, rgba(255,255,240,.42), transparent 55%),
+          linear-gradient(180deg,#c0d7b2,#a7c499 55%,#98ba8f);
+        box-shadow:
+          inset 0 2px 8px rgba(18,38,20,.5),
+          inset 0 -1px 0 rgba(240,255,230,.4),
+          inset 0 0 24px rgba(28,58,30,.22),
+          0 0 20px rgba(150,190,130,.4);
+      }
+      .lcd-screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+        background:
+          repeating-linear-gradient(0deg, rgba(18,42,22,.055) 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(90deg, rgba(18,42,22,.055) 0 1px, transparent 1px 3px)}
+      /* 玻璃斜反光 + 老式液晶背光漏光：背光是沿顶部边缘排开的一颗颗灯珠，每颗是一个点光源，
+         圆心贴在上边缘、最亮，向四周扩散渐隐；6 颗等间距排开，相邻光晕微微交叠，
+         像一排灯珠在背后一颗颗照亮 LCD；再加一条底边漏光晕 */
+      .lcd-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+        background:
+          radial-gradient(circle 62px at 8.33% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(circle 62px at 25% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(circle 62px at 41.67% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(circle 62px at 58.33% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(circle 62px at 75% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(circle 62px at 91.67% 0, rgba(255,214,150,.24), rgba(255,214,150,0) 72%),
+          radial-gradient(130% 42px at 50% 112%, rgba(255,202,134,.13), rgba(255,202,134,0) 72%),
+          linear-gradient(112deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.07) 26%, rgba(255,255,255,0) 48%)}
+      /* 播放时背光更亮，每颗灯珠的光晕随之略大略亮，仍保持淡淡的 */
+      .lcd.playing .lcd-screen::after{
+        background:
+          radial-gradient(circle 68px at 8.33% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(circle 68px at 25% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(circle 68px at 41.67% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(circle 68px at 58.33% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(circle 68px at 75% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(circle 68px at 91.67% 0, rgba(255,218,156,.32), rgba(255,218,156,0) 74%),
+          radial-gradient(130% 44px at 50% 112%, rgba(255,206,140,.18), rgba(255,206,140,0) 72%),
+          linear-gradient(112deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.07) 26%, rgba(255,255,255,0) 48%)}
+      .lcd-top{display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+      .lcd-freq{font-size:21px;line-height:1;letter-spacing:.03em;color:#152719;text-shadow:0 1px 0 rgba(240,255,230,.35)}
+      .lcd-freq small{font-size:10px;letter-spacing:.14em;margin-left:3px}
+      .lcd-top .sp{flex:1}
+      .lcd-ind{font-size:10px;letter-spacing:.12em;padding:2px 5px 1px;border:1px solid rgba(21,39,25,.55);border-radius:3px;opacity:.35;line-height:1}
+      .lcd.playing .lcd-ind{opacity:1;background:rgba(21,39,25,.88);color:#d2e8c4;border-color:rgba(21,39,25,.88)}
+      .lcd-sig{display:inline-flex;align-items:flex-end;gap:1.5px;height:11px}
+      .lcd-sig i{width:3px;border-radius:1px;background:#152719;opacity:.18}
+      .lcd-sig i:nth-child(1){height:3px}
+      .lcd-sig i:nth-child(2){height:5px}
+      .lcd-sig i:nth-child(3){height:8px}
+      .lcd-sig i:nth-child(4){height:11px}
+      .lcd-sig i.on{opacity:.92}
+      .lcd-clock{font-size:13px;letter-spacing:.05em;color:#1d3320}
+      .lcd-name{position:relative;z-index:2;margin-top:4px;font-size:15px;line-height:1.35;color:#122418;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      /* 正在播放曲名（仅 8 个开放 AzuraCast 接口的台显示，其余台隐藏） */
+      .lcd-np{display:none;position:relative;z-index:2;margin-top:2px;align-items:baseline;gap:7px;
+        font-size:11.5px;line-height:1.35;color:#1d3320;white-space:nowrap}
+      .lcd-np.show{display:flex}
+      .lcd-np-label{flex:0 0 auto;font-size:10px;letter-spacing:.14em;opacity:.62}
+      .lcd-np-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+      /* 频谱柱形：直接画在绿色液晶屏上，液晶绿单色（JS 绘制） */
+      .lcd-spec{display:block;width:100%;height:80px;margin-top:3px;position:relative;z-index:1}
+      .lcd-info{position:relative;z-index:2;margin-top:1px;display:flex;align-items:baseline;gap:8px;
+        font-size:11px;letter-spacing:.04em;color:#2b4527;white-space:nowrap;overflow:hidden}
+      .lcd-info #lcdMeta{overflow:hidden;text-overflow:ellipsis}
+      .lcd-stat{margin-left:auto;flex:0 0 auto}
+      /* 扬声器网罩（最早版本）：圆点冲孔带，满宽，高度为早期版本的一半 */
+      .grille{margin:10px 0 0;height:29px;border-radius:12px;position:relative;overflow:hidden;
+        background:
+          radial-gradient(rgba(96,74,40,.30) 1.3px, rgba(96,74,40,0) 1.9px) 0 0/13px 13px,
+          radial-gradient(rgba(96,74,40,.30) 1.3px, rgba(96,74,40,0) 1.9px) 6.5px 6.5px/13px 13px,
+          linear-gradient(90deg, rgba(90,64,30,.10) 0%, rgba(90,64,30,0) 12%, rgba(90,64,30,0) 88%, rgba(90,64,30,.10) 100%),
+          radial-gradient(85% 120% at 50% 0%, rgba(255,252,238,.55) 0%, rgba(255,252,238,0) 55%),
+          linear-gradient(180deg,#f2e8cf,#e9dbba);
+        box-shadow:
+          inset 0 2px 6px rgba(90,64,30,.22),
+          inset 0 -3px 6px rgba(90,64,30,.16),
+          inset 3px 0 5px rgba(90,64,30,.12),
+          inset -3px 0 5px rgba(90,64,30,.12),
+          inset 0 -1px 0 rgba(255,255,255,.6),
+          inset 0 0 0 1px rgba(120,92,55,.20),
+          0 1px 0 rgba(255,255,255,.6)}
+      /* ---------- 波段预设键 ---------- */
+      .bands-label{display:flex;align-items:baseline;gap:8px;margin:11px 2px 8px}
+      .bands-label b{font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.28em;color:var(--walnut-deep)}
+      .bands-label span{font-size:11px;color:var(--ink-faint);letter-spacing:.08em}
+      .bands{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;
+        scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+      .bands::-webkit-scrollbar{display:none}
+      .band{
+        flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;
+        min-width:76px;padding:8px 10px 6px;border:1px solid #a68d5c;
+        border-radius:10px;cursor:pointer;color:var(--ink-soft);
+        background:
+          linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.28) 32%, rgba(255,255,255,0) 55%),
+          repeating-linear-gradient(90deg, rgba(120,92,55,.045) 0 1px, transparent 1px 3px),
+          linear-gradient(180deg,#fefcf6,#f1e5c9 70%,#e9dbba);
+        box-shadow:
+          0 4px 0 #b39b6d,
+          0 7px 10px rgba(93,66,38,.28),
+          inset 0 1px 0 #ffffff,
+          inset 1px 0 0 rgba(255,255,255,.65),
+          inset -1px 0 0 rgba(120,92,55,.28),
+          inset 0 -6px 8px rgba(146,116,72,.14);
+        transition:transform .07s,box-shadow .07s,background .2s;
+        font-family:inherit;
+      }
+      .band svg{width:21px;height:21px;stroke:var(--brass-deep);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+      .band .bn{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink)}
+      .band .bc{font-size:10px;color:var(--ink-faint)}
+      .band .bf{font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:600;color:var(--brass-deep);letter-spacing:.05em;line-height:1}
+      .band:active{transform:translateY(3px);
+        box-shadow:0 1px 0 #b39b6d,0 3px 5px rgba(93,66,38,.25),
+          inset 0 1px 0 #fff,inset 0 2px 6px rgba(120,92,55,.25)}
+      .band.on{
+        transform:translateY(4px);
+        background:
+          linear-gradient(180deg, rgba(146,116,72,.16) 0%, rgba(255,255,255,0) 45%),
+          repeating-linear-gradient(90deg, rgba(120,92,55,.06) 0 1px, transparent 1px 3px),
+          linear-gradient(180deg,#eee0bd,#e6d3ab);
+        box-shadow:
+          0 0 0 #b39b6d,
+          0 1px 2px rgba(93,66,38,.25),
+          inset 0 2px 7px rgba(120,92,55,.45),
+          inset 0 -1px 0 rgba(255,255,255,.55);
+        color:var(--walnut-deep);
+      }
+      .band.on svg{stroke:var(--brass-deep)}
+      .band .dot{width:5px;height:5px;border-radius:50%;background:#d8c8a6;box-shadow:inset 0 1px 1px rgba(0,0,0,.2)}
+      .band.on .dot{background:#ffb84d;box-shadow:0 0 6px 1px rgba(255,166,48,.8)}
+      /* ---------- 分类介绍卡 ---------- */
+      .catcard{
+        margin:2px 2px 0;border-radius:12px;padding:12px 16px 12px;position:relative;
+        background:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+          repeating-linear-gradient(0deg, rgba(146,116,72,.028) 0 1px, transparent 1px 5px),
+          linear-gradient(160deg,#fdfaf2,#f6eeda);
+        box-shadow:inset 0 0 0 1px rgba(120,92,55,.22),inset 0 1px 0 #fff,0 3px 8px rgba(93,66,38,.1);
+      }
+      .catcard::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;
+        background:linear-gradient(180deg,var(--brass-light),var(--brass))}
+      .catcard h2{margin:0;font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.14em;color:var(--walnut-deep);
+        display:flex;align-items:center;gap:8px}
+      .catcard h2 svg{width:19px;height:19px;stroke:var(--brass-deep);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+      .catcard h2 em{font-style:normal;margin-left:auto;font-family:"Cormorant Garamond",serif;
+        font-size:13px;letter-spacing:.1em;color:var(--ink-faint)}
+      .catcard p{margin:7px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+      .catcard .for{margin-top:6px;font-size:12px;color:var(--sage-deep);letter-spacing:.05em}
+      .catcard .for b{font-weight:600}
+      /* ---------- 搜索 ---------- */
+      .search{margin:11px 2px 0;position:relative}
+      .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;
+        stroke:var(--ink-faint);fill:none;stroke-width:1.8;stroke-linecap:round}
+      .search input{
+        width:100%;padding:11px 38px 11px 38px;border-radius:11px;font-size:14px;color:var(--ink);
+        font-family:inherit;background:linear-gradient(180deg,#fbf7ec,#f4ecd9);
+        border:1px solid rgba(120,92,55,.3);outline:none;
+        box-shadow:inset 0 2px 5px rgba(120,92,55,.18),inset 0 -1px 0 rgba(255,255,255,.85);
+      }
+      .search input::placeholder{color:var(--ink-faint)}
+      .search input:focus{border-color:var(--brass);box-shadow:inset 0 2px 5px rgba(120,92,55,.15),0 0 0 3px rgba(185,138,62,.18)}
+      .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;
+        border:none;background:transparent;color:var(--ink-faint);font-size:17px;cursor:pointer;display:none;line-height:1}
+      /* ---------- 电台列表 ---------- */
+      .list-head{display:flex;align-items:baseline;margin:13px 2px 4px}
+      .list-head b{font-family:"Noto Serif SC",serif;font-size:13.5px;letter-spacing:.24em;color:var(--walnut-deep)}
+      .list-head span{margin-left:auto;font-size:11.5px;color:var(--ink-faint)}
+      .list{list-style:none;margin:0;padding:0}
+      .st{
+        display:flex;align-items:center;gap:11px;padding:11px 10px;cursor:pointer;
+        border-bottom:1px solid rgba(146,116,72,.16);border-radius:10px;position:relative;
+        transition:background .25s;
+      }
+      .st:last-child{border-bottom:none}
+      .st:hover{background:rgba(255,252,244,.65)}
+      .st .meta{flex:1;min-width:0}
+      .st .name{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45;
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .st .sub{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+      .badge{font-size:10px;padding:2px 7px;border-radius:20px;letter-spacing:.05em;
+        color:var(--sage-deep);background:rgba(125,140,111,.14);box-shadow:inset 0 0 0 1px rgba(92,107,78,.3)}
+      .tag{font-size:10px;padding:2px 7px;border-radius:20px;color:var(--brass-deep);
+        background:rgba(185,138,62,.1);box-shadow:inset 0 0 0 1px rgba(185,138,62,.32)}
+      .st .tech{font-size:10.5px;color:var(--ink-faint);margin-top:4px;letter-spacing:.04em}
+      .st .play{
+        flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid #7d5a1e;
+        display:flex;align-items:center;justify-content:center;cursor:pointer;
+        background:
+          radial-gradient(circle at 34% 26%, rgba(255,252,230,.95), rgba(255,252,230,0) 42%),
+          repeating-radial-gradient(circle at 50% 50%, rgba(120,80,20,.10) 0 1px, rgba(255,240,200,.06) 1px 2px),
+          radial-gradient(circle at 50% 42%,#e8c87e,#c79b4a 58%,#9c7127);
+        box-shadow:
+          0 3px 6px rgba(93,66,38,.35),
+          0 0 0 3px rgba(231,220,194,.9),
+          0 0 0 4px rgba(120,92,55,.35),
+          inset 0 2px 3px rgba(255,255,255,.8),
+          inset 0 -3px 5px rgba(90,60,10,.55);
+        transition:transform .08s, box-shadow .08s;
+      }
+      .st .fav{
+        flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:none;background:transparent;
+        cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;
+      }
+      .st .fav svg{width:19px;height:19px;fill:none;stroke:var(--ink-faint);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .2s,stroke .2s,transform .15s}
+      .st .fav:active svg{transform:scale(1.25)}
+      .st .fav.on svg{fill:#b5502f;stroke:#9c4526}
+      .st .play:active{transform:translateY(2px);
+        box-shadow:0 1px 3px rgba(93,66,38,.3),0 0 0 3px rgba(231,220,194,.9),0 0 0 4px rgba(120,92,55,.35),inset 0 2px 6px rgba(90,60,10,.5)}
+      .st .play svg{width:15px;height:15px;fill:#fff8ea;stroke:none;filter:drop-shadow(0 1px 1px rgba(90,60,10,.5))}
+      .st.playing{
+        background:linear-gradient(160deg,#fdf6e3,#f7ecd2);
+        box-shadow:inset 0 0 0 1px rgba(185,138,62,.45),0 0 0 1px rgba(255,255,255,.4),0 4px 14px rgba(185,138,62,.14);
+        animation:breathe 3.2s ease-in-out infinite;
+      }
+      .st.playing .name{color:var(--walnut-deep)}
+      .eq{display:none;align-items:flex-end;gap:2px;height:13px;margin-left:2px}
+      .st.playing .eq{display:inline-flex}
+      .eq i{width:3px;border-radius:2px;background:var(--brass);animation:eq 1s ease-in-out infinite}
+      .eq i:nth-child(1){height:60%}.eq i:nth-child(2){height:100%;animation-delay:.18s}.eq i:nth-child(3){height:45%;animation-delay:.36s}.eq i:nth-child(4){height:80%;animation-delay:.1s}
+      .st.paused-now .eq i{animation-play-state:paused}
+      @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+      @keyframes breathe{
+        0%,100%{box-shadow:inset 0 0 0 1px rgba(185,138,62,.45),0 0 10px rgba(255,178,74,.10)}
+        50%{box-shadow:inset 0 0 0 1px rgba(185,138,62,.6),0 0 22px rgba(255,178,74,.28)}
+      }
+      .empty{padding:34px 10px;text-align:center;color:var(--ink-faint);font-size:13.5px;line-height:1.9}
+      .empty .big{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--ink-soft);letter-spacing:.2em}
+      /* ---------- 底部说明 ---------- */
+      .foot{margin:20px 6px 0;text-align:center}
+      .foot .rule{height:1px;margin:0 30px 12px;background:linear-gradient(90deg,transparent,rgba(120,92,55,.35),transparent)}
+      .foot p{margin:0 0 6px;font-size:10.5px;line-height:1.8;color:var(--ink-faint)}
+      /* ---------- 播放条 ---------- */
+      .player{
+        position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:50;
+        padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        background:
+          repeating-linear-gradient(93deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+          linear-gradient(155deg,#6d4c30,#4c3320 70%,#573d26);
+        box-shadow:0 -10px 28px rgba(67,48,31,.35),inset 0 2px 2px rgba(255,226,180,.3);
+        border-radius:20px 20px 0 0;
+      }
+      .player .face{
+        border-radius:13px;padding:10px 12px;display:flex;align-items:center;gap:11px;
+        background:linear-gradient(170deg,#faf4e6,#efe4cd);
+        box-shadow:inset 0 1px 0 #fff,inset 0 -4px 10px rgba(146,116,72,.16),inset 0 0 0 1px rgba(120,92,55,.25);
+        position:relative;
+      }
+      .player.playing .face{animation:faceglow 3.2s ease-in-out infinite}
+      @keyframes faceglow{0%,100%{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(120,92,55,.25),0 0 6px rgba(255,178,74,.12)}50%{box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(185,138,62,.5),0 0 18px rgba(255,178,74,.35)}}
+      .pbtn{
+        flex:0 0 auto;width:52px;height:52px;border-radius:50%;cursor:pointer;border:1px solid #7d5a1e;
+        background:
+          radial-gradient(circle at 34% 26%, rgba(255,252,230,.95), rgba(255,252,230,0) 42%),
+          repeating-radial-gradient(circle at 50% 50%, rgba(120,80,20,.10) 0 1px, rgba(255,240,200,.06) 1px 2px),
+          radial-gradient(circle at 50% 42%,#eccd8d,#c79b4a 58%,#9c7127);
+        box-shadow:0 5px 10px rgba(40,26,8,.45),0 0 0 4px rgba(120,92,55,.16),inset 0 2px 3px rgba(255,255,255,.85),inset 0 -4px 7px rgba(90,60,10,.55);
+        display:flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .08s;
+      }
+      .pbtn:active{transform:translateY(2px);box-shadow:0 2px 4px rgba(40,26,8,.4),inset 0 2px 5px rgba(90,60,10,.4)}
+      .pbtn svg{width:20px;height:20px;fill:#fff8ea;filter:drop-shadow(0 1px 1px rgba(90,60,10,.55))}
+      .pinfo{flex:1;min-width:0}
+      .pinfo .pt{font-size:13.5px;font-weight:600;color:var(--walnut-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .pinfo .ps{font-size:11px;color:var(--ink-soft);margin-top:2px;display:flex;align-items:center;gap:6px}
+      .pinfo .ps .cdot{width:6px;height:6px;border-radius:50%;background:#c9b48c;flex:0 0 auto}
+      .player.playing .ps .cdot{background:#e79a2e;box-shadow:0 0 6px rgba(231,154,46,.9)}
+      .volbox{flex:0 1 138px;display:flex;align-items:center;gap:7px}
+      .volbox svg{width:15px;height:15px;stroke:var(--ink-faint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+      .volbox .volpct{font-size:11px;color:var(--ink-soft);min-width:36px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+      /* 睡眠定时：播放条上的小黄铜键 + 向上弹出的选时菜单 */
+      .tbtn{flex:0 0 auto;width:46px;height:52px;border-radius:12px;border:1px solid #a68d5c;cursor:pointer;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+        background:linear-gradient(180deg,#fefcf6,#f1e5c9 70%,#e9dbba);
+        box-shadow:0 3px 0 #b39b6d,0 5px 8px rgba(93,66,38,.25),inset 0 1px 0 #fff,inset 0 -5px 7px rgba(146,116,72,.14);
+        font-family:inherit;transition:transform .07s,box-shadow .07s}
+      .tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #b39b6d,0 3px 5px rgba(93,66,38,.22),inset 0 2px 6px rgba(120,92,55,.25)}
+      .tbtn svg{width:17px;height:17px;stroke:var(--brass-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+      .tbtn .tlabel{font-size:9.5px;line-height:1;letter-spacing:.04em;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+      .tbtn.on{transform:translateY(2px);background:linear-gradient(180deg,#eee0bd,#e6d3ab);
+        box-shadow:0 1px 0 #b39b6d,0 2px 4px rgba(93,66,38,.22),inset 0 2px 7px rgba(120,92,55,.45),inset 0 -1px 0 rgba(255,255,255,.55)}
+      .tbtn.on .tlabel{color:var(--walnut-deep);font-weight:600}
+      .tmenu{position:absolute;right:12px;bottom:calc(100% + 10px);width:172px;padding:8px;border-radius:14px;z-index:6;
+        background:linear-gradient(170deg,#faf4e6,#efe4cd);
+        box-shadow:0 14px 34px rgba(40,26,8,.45),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(120,92,55,.3);
+        opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+      .tmenu.show{opacity:1;transform:none;pointer-events:auto}
+      .tmenu-title{font-family:"Noto Serif SC",serif;font-size:12px;letter-spacing:.24em;text-indent:.24em;color:var(--walnut-deep);text-align:center;padding:3px 0 7px}
+      .tmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:8px 10px;border:none;background:transparent;
+        font-family:inherit;font-size:13px;color:var(--ink);border-radius:9px;cursor:pointer;text-align:left}
+      .tmenu button:hover{background:rgba(185,138,62,.12)}
+      .tmenu button.on{color:var(--brass-deep);font-weight:600}
+      .tmenu button.on::after{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#ffb84d;box-shadow:0 0 6px 1px rgba(255,166,48,.8)}
+      .tmenu button.cancel{color:var(--ink-faint);border-top:1px solid rgba(146,116,72,.25);border-radius:0 0 9px 9px;margin-top:4px;padding-top:9px}
+      @media (max-width:420px){
+        .volbox{flex:0 1 80px}
+        .volbox .volpct{display:none}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .tmenu,.tbtn{transition:none}
+      }
+      input[type=range].vol{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:8px;border-radius:6px;cursor:pointer;outline:none;
+        background:
+          linear-gradient(90deg,var(--brass-deep),var(--brass-light)) 0/var(--fill,80%) 100% no-repeat,
+          repeating-linear-gradient(90deg, rgba(50,32,10,.5) 0 1px, transparent 1px 10%) bottom/100% 3px repeat-x,
+          repeating-linear-gradient(93deg, rgba(0,0,0,.07) 0 2px, transparent 2px 8px),
+          linear-gradient(180deg,#8a6742,#6d4c30);
+        box-shadow:inset 0 1px 3px rgba(40,26,8,.55),inset 0 -1px 0 rgba(255,226,180,.35)}
+      input[type=range].vol::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(120,80,20,.45);
+        background:
+          radial-gradient(circle at 38% 30%, rgba(255,248,224,.95), rgba(255,248,224,0) 46%),
+          repeating-conic-gradient(rgba(110,72,18,.20) 0deg 6deg, rgba(255,240,200,.14) 6deg 12deg),
+          radial-gradient(circle at 50% 50%,#eccf8f,#a1762c 78%);
+        box-shadow:0 2px 5px rgba(40,26,8,.4),inset 0 1px 2px rgba(255,255,255,.8),inset 0 -2px 3px rgba(90,60,10,.45)}
+      input[type=range].vol::-moz-range-thumb{width:22px;height:22px;border:1px solid rgba(120,80,20,.45);border-radius:50%;
+        background:
+          radial-gradient(circle at 38% 30%, rgba(255,248,224,.95), rgba(255,248,224,0) 46%),
+          repeating-conic-gradient(rgba(110,72,18,.20) 0deg 6deg, rgba(255,240,200,.14) 6deg 12deg),
+          radial-gradient(circle at 50% 50%,#eccf8f,#a1762c 78%);
+        box-shadow:0 2px 5px rgba(40,26,8,.4),inset 0 1px 2px rgba(255,255,255,.8)}
+      .toast{
+        position:fixed;left:50%;bottom:118px;transform:translate(-50%,16px);z-index:60;
+        background:rgba(61,44,28,.94);color:#f7ecd6;font-size:13px;padding:10px 18px;border-radius:30px;
+        box-shadow:0 8px 22px rgba(40,26,8,.4);opacity:0;pointer-events:none;transition:all .3s;letter-spacing:.05em;
+        max-width:86vw;text-align:center;
+      }
+      .toast.show{opacity:1;transform:translate(-50%,0)}
+      /* ---------- 精修细节 ---------- */
+      html{scroll-padding-bottom:136px}
+      .st{scroll-margin-bottom:136px}
+      .st .fav,.st .play{scroll-margin-bottom:176px;scroll-margin-top:14px}
+      ::selection{background:rgba(185,138,62,.35)}
+      button:focus-visible{outline:2px solid rgba(185,138,62,.65);outline-offset:2px}
+      body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;
+        background:radial-gradient(115% 85% at 50% 38%, rgba(0,0,0,0) 58%, rgba(59,40,20,.16) 100%)}
+      /* 机身脚垫 */
+      .cabinet::before,.cabinet::after{content:"";position:absolute;bottom:-6px;width:64px;height:10px;z-index:-1;
+        border-radius:3px 3px 8px 8px;background:linear-gradient(180deg,#4a3520,#221503);
+        box-shadow:inset 0 1px 0 rgba(255,226,180,.18),0 4px 6px rgba(40,26,8,.3)}
+      .cabinet::before{left:40px}
+      .cabinet::after{right:40px}
+      /* 面板纸纹 */
+      .panel::before{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+      /* 螺丝定位（每颗角度不同） */
+      .screw.pc{position:absolute;width:10px;height:10px;z-index:3}
+      .screw.pc.tl{top:9px;left:9px}.screw.pc.tr{top:9px;right:9px}
+      .screw.pc.bl{bottom:9px;left:9px}.screw.pc.br{bottom:9px;right:9px}
+      .screw.r1{transform:rotate(24deg)}.screw.r2{transform:rotate(97deg)}
+      .screw.r3{transform:rotate(158deg)}.screw.r4{transform:rotate(63deg)}
+      .screw.fs{position:absolute;width:9px;height:9px;z-index:2}
+      .screw.fs.a{top:6px;left:6px;transform:rotate(52deg)}
+      .screw.fs.b{bottom:6px;right:6px;transform:rotate(121deg)}
+      /* 黄铜铭牌 */
+      .plate{display:inline-block;margin-top:8px;padding:2px 13px 3px;border-radius:4px;
+        font-family:"Cormorant Garamond",serif;font-size:10.5px;font-weight:600;letter-spacing:.4em;text-indent:.4em;
+        text-transform:uppercase;color:#5d4517;
+        background:linear-gradient(180deg,#eccd8d,#c79f52 55%,#a97c33);
+        box-shadow:inset 0 1px 0 rgba(255,248,220,.95),inset 0 -1px 2px rgba(90,60,10,.6),inset 1px 0 1px rgba(255,248,220,.4),0 1px 2px rgba(67,48,31,.35);
+        text-shadow:0 1px 0 rgba(255,242,205,.55)}
+      /* 液晶屏玻璃反光与像素点阵见 .lcd-screen::before / ::after */
+      /* 黄铜按钮高光面 */
+      .st .play,.pbtn{position:relative;overflow:hidden}
+      .st .play svg,.pbtn svg{position:relative;z-index:1}
+      .st .play::after,.pbtn::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle at 33% 22%, rgba(255,255,255,.5), rgba(255,255,255,0) 48%)}
+      .pbtn{box-shadow:0 5px 10px rgba(40,26,8,.45),0 0 0 4px rgba(120,92,55,.18),inset 0 2px 3px rgba(255,255,255,.85),inset 0 -4px 7px rgba(90,60,10,.55)}
+      /* 播放行：左侧黄铜指示条、均衡器辉光、行间刻线 */
+      .st{box-shadow:0 1px 0 rgba(255,255,255,.35)}
+      .st.playing::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;
+        background:linear-gradient(180deg,var(--brass-light),var(--brass));box-shadow:0 0 7px rgba(255,178,74,.65)}
+      .st.playing .eq i{box-shadow:0 0 4px rgba(255,178,74,.75)}
+      .list-head{border-bottom:1px solid rgba(146,116,72,.28);box-shadow:0 1px 0 rgba(255,255,255,.55);padding-bottom:7px}
+      /* 播放条木纹光泽、提示条描边 */
+      .player{background-image:linear-gradient(100deg, transparent 25%, rgba(255,236,200,.07) 45%, transparent 62%),repeating-linear-gradient(93deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),linear-gradient(155deg,#6d4c30,#4c3320 70%,#573d26)}
+      .toast{box-shadow:0 8px 22px rgba(40,26,8,.4),inset 0 0 0 1px rgba(220,178,100,.35)}
+      @media (prefers-reduced-motion:reduce){
+        .lcd-screen{transition:none}
+      }
+      /* 小屏收紧顶部间距：保证列表第一行按钮不被底部固定播放条遮住 */
+      @media (max-width:560px){
+        .cabinet{margin-top:8px}
+        .panel{padding-top:12px}
+        .brand{padding-bottom:2px}
+        .brand h1{font-size:27px}
+        .brand .rule{margin-top:8px}
+        .plate{margin-top:6px}
+        .lcd{margin-top:6px}
+        .grille{margin-top:8px;height:26px}
+        .bands-label{margin-top:8px}
+        .bands{padding-bottom:6px}
+        .catcard{padding:10px 14px}
+        .search{margin-top:8px}
+        .list-head{margin-top:9px}
+      }
+      @media (min-width:560px){
+        .cabinet{margin-top:26px}
+        body{padding-bottom:10px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .st.playing,.player.playing .face{animation:none}
+        .eq i{animation:none}
+        html{scroll-behavior:auto}
+      }
+    </style>
+  <link rel="stylesheet" href="ratings-20261023v2.css" />
+</head>
+  <body>
+    <div class="radio">
+      <div class="cabinet">
+        <div class="panel">
+          <span class="screw pc tl r1" aria-hidden="true"></span>
+          <span class="screw pc tr r2" aria-hidden="true"></span>
+          <span class="screw pc bl r3" aria-hidden="true"></span>
+          <span class="screw pc br r4" aria-hidden="true"></span>
+          <header class="brand">
+            <h1>疗愈电台</h1>
+            <div class="en">Healing Radio</div>
+            <div><span class="plate">FM Stereo</span></div>
+            <div class="rule"><span></span></div>
+          </header>
+
+          <div class="lcd" id="lcd">
+            <div class="lcd-screen">
+              <div class="lcd-top">
+                <span class="lcd-freq" id="lcdFreq">FM 90.1<small>MHz</small></span>
+                <span class="sp"></span>
+                <span class="lcd-ind" id="lcdSt">ST</span>
+                <span class="lcd-sig" id="lcdSig" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="lcd-clock" id="lcdClock">--:--</span>
+              </div>
+              <div class="lcd-name" id="lcdName">疗愈电台</div>
+              <div class="lcd-np" id="lcdNp"><span class="lcd-np-label">正在播放</span><span class="lcd-np-title" id="lcdNpTitle"></span></div>
+              <canvas class="lcd-spec" id="wave" aria-hidden="true"></canvas>
+              <div class="lcd-info"><span id="lcdMeta">选择波段或电台</span><span class="lcd-stat" id="lcdStat">待机</span></div>
+            </div>
+          </div>
+          <div class="grille" aria-hidden="true"></div>
+
+          <div class="bands-label"><b>波 段</b></div>
+          <nav class="bands" id="bands" aria-label="电台分类"></nav>
+
+          <section class="catcard" id="catcard" aria-live="polite"></section>
+
+          <div class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <input id="q" type="search" inputmode="search" placeholder="搜索电台名，如 piano、jazz…" autocomplete="off" />
+            <button class="clear" id="qclear" aria-label="清除搜索">×</button>
+          </div>
+
+          <div class="list-head"><b>电 台</b><span id="listcount"></span></div>
+          <ul class="list" id="list"></ul>
+
+          <footer class="foot">
+            <div class="rule"></div>
+            <p>「疗愈频率」的频率标签为氛围标注，疗效未经实证。</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <div class="player" id="player">
+      <div class="tmenu" id="tmenu" role="menu" aria-label="睡眠定时选项">
+        <div class="tmenu-title">睡 眠 定 时</div>
+        <button type="button" data-min="15" role="menuitem">15 分钟</button>
+        <button type="button" data-min="30" role="menuitem">30 分钟</button>
+        <button type="button" data-min="45" role="menuitem">45 分钟</button>
+        <button type="button" data-min="60" role="menuitem">60 分钟</button>
+        <button type="button" data-min="90" role="menuitem">90 分钟</button>
+        <button type="button" data-min="0" class="cancel" role="menuitem">取消定时</button>
+      </div>
+      <div class="face">
+        <span class="screw fs a" aria-hidden="true"></span>
+        <span class="screw fs b" aria-hidden="true"></span>
+        <button class="pbtn" id="pbtn" aria-label="播放或暂停">
+          <svg id="picon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <div class="pinfo">
+          <div class="pt" id="ptitle">选一个电台，开始聆听</div>
+          <div class="ps"><span class="cdot"></span><span id="pstatus">待机中</span></div>
+        </div>
+        <button class="tbtn" id="tbtn" type="button" aria-label="睡眠定时" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/><path d="M17.5 4.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg>
+          <span class="tlabel" id="tlabel">定时</span>
+        </button>
+        <div class="volbox">
+          <svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4.5v-13L7 10H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/><path d="M18.6 6.8a8 8 0 0 1 0 10.4"/></svg>
+          <input type="range" class="vol" id="vol" min="0" max="100" value="80" aria-label="音量" />
+          <span class="volpct" id="volpct">80%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <audio id="audioA" preload="none"></audio>
+    <audio id="audioB" preload="none"></audio>
+
+<dialog class="rating-dialog" id="rating-dialog" aria-labelledby="rating-title"><button type="button" class="rating-close" id="rating-close" aria-label="关闭电台资料">×</button><div class="rating-content" id="rating-content"></div></dialog>
+<script src="ratings-data-20261023v2.js"></script>
+<script src="ratings-ui-20261023v2.js"></script>
+    <script>
+      var DATA = {"categories": [{"id": "sleep", "name": "深度睡眠", "desc": "慢下来的声场，节奏贴着呼吸走，帮你把白天的喧闹留在门外。", "for": "睡前 / 失眠的夜", "glyph": "moon", "count": 16}, {"id": "meditation", "name": "冥想正念", "desc": "空灵的泛音与缓慢的铺陈，给静坐和呼吸练习留出空间。", "for": "冥想 / 瑜伽 / 晨起静心", "glyph": "lotus", "count": 28}, {"id": "freq", "name": "疗愈频率", "desc": "以 432Hz、528Hz 等频率标注的声音实验。", "for": "好奇尝鲜 / 氛围助眠", "glyph": "wave", "count": 10}, {"id": "nature", "name": "自然声场", "desc": "雨、海浪、森林，像把窗户开了一条缝。", "for": "专注 / 助眠 / 白噪音替代", "glyph": "leaf", "count": 3}, {"id": "ambient", "name": "环境氛围", "desc": "深邃缓慢的氛围电子，像沉进温水，适合放空。", "for": "放空 / 深夜 / 阅读", "glyph": "cloud", "count": 16}, {"id": "piano", "name": "钢琴独奏", "desc": "一架钢琴，简单的旋律，情绪被轻轻托住。", "for": "独处 / 睡前 / 需要安静的时刻", "glyph": "keys", "count": 11}, {"id": "classical", "name": "古典跨界", "desc": "古典的底子，轻松的表达，从巴洛克到新世纪。", "for": "工作 / 阅读 / 下午茶", "glyph": "violin", "count": 18}, {"id": "jazz", "name": "爵士蓝调", "desc": "慵懒的萨克斯与钢琴，像夜晚酒吧的角落。", "for": "晚餐 / 独处 / 放松的夜", "glyph": "sax", "count": 13}, {"id": "spa", "name": "Spa水疗", "desc": "水疗馆里的那种声音，温热、潮湿、慢。", "for": "泡澡 / 按摩 / 彻底放松", "glyph": "drop", "count": 4}, {"id": "focus", "name": "专注学习", "desc": "不抢注意力的背景声，Lo-Fi 与轻电子，陪你把事做完。", "for": "工作 / 学习 / 写作", "glyph": "lamp", "count": 8}, {"id": "world", "name": "世界音乐", "desc": "巴利阿里海风与东方泛音，带异域感的放松。", "for": "换个空气 / 旅行心情", "glyph": "globe", "count": 7}, {"id": "chill", "name": "Chillout", "desc": "落日 lounge，轻松的节拍，什么都不用想。", "for": "通勤 / 家务 / 放空", "glyph": "sunset", "count": 57}, {"id": "easy", "name": "氛围轻音乐", "desc": "旋律优美的人声与器乐，熨帖日常。", "for": "日常背景 / 家庭时光", "glyph": "note", "count": 9}], "stations": [{"n": "0R - MUSIC FOR SLEEP || Sleep, Relax, Calm, Meditation, Natu", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-music-for-sleep?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTcyJmQ9NWM5NmY3YzcwZTQzOGU0MzhjZDU", "b": 192, "c": "DE", "cat": "深度睡眠", "tags": ["助眠", "冥想", "高音质"], "cat_id": "sleep"}, {"n": "0R - NATURE RELAX || Nature Sounds, Sleep, Relax, Calm, Fore", "u": "https://0nlineradio.stream39.radiohost.de/lounge-nature-sounds?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDA0JmQ9NzI2ODFmYzNkYjk4MzYxYjQzMjQ", "b": 192, "c": "DE", "cat": "深度睡眠", "tags": ["助眠", "自然声", "高音质"], "cat_id": "sleep"}, {"n": "Ambient Sleeping Pill", "u": "https://radio.stereoscenic.com/asp-h", "b": 256, "c": "US", "cat": "深度睡眠", "tags": ["助眠", "氛围", "高音质"], "cat_id": "sleep"}, {"n": "Andreas’ Nacht – Hörbücher zum Einschlafen", "u": "https://andreasnacht.de/radio/stream", "b": 96, "c": "DE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "EPIC CLASSICAL - Classical Music For Sleep", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-music-for-sleep?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc1JmQ9ZGYxYzU4NzcyOTk3Mzg2MzY3ODA", "b": 192, "c": "DE", "cat": "深度睡眠", "tags": ["助眠", "古典", "高音质"], "cat_id": "sleep"}, {"n": "Epic Lounge - SLEEP & MEDITATION", "u": "https://0nlineradio.stream42.radiohost.de/lounge-sleep-meditation?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTY0JmQ9ZTk1MTJkODc0MmRhNDI2ZjFkNDQ", "b": 192, "c": "DE", "cat": "深度睡眠", "tags": ["助眠", "冥想", "慵懒", "高音质"], "cat_id": "sleep"}, {"n": "NATURE RADIO SLEEP", "u": "https://az1.mediacp.eu/listen/natureradiosleep/radio.mp3", "b": 128, "c": "IT", "cat": "深度睡眠", "tags": ["助眠", "自然声"], "cat_id": "sleep"}, {"n": "Positively Sleep Baby -om", "u": "https://streaming.positivity.radio/pr/sleepbaby/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Positively Sleep Classical -om", "u": "https://streaming.positivity.radio/pr/sleepclassical/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠", "古典"], "cat_id": "sleep"}, {"n": "Positively Sleep Kids -om", "u": "https://streaming.positivity.radio/pr/sleepkids/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Positively Sleep Max Richter -om", "u": "https://streaming.positivity.radio/pr/maxrichter/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Positively Sleep Relax -om", "u": "https://streaming.positivity.radio/pr/sleeprelax/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Positively Sleep Tones -om", "u": "https://streaming.positivity.radio/pr/sleeptones/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Positively Sleepy -om", "u": "https://streaming.positivity.radio/pr/posisleepy/icecast.audio", "b": 128, "c": "AE", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Radio Art - Baby Sleep", "u": "https://air.radioart.online/fBaby_sleep.mp3", "b": 96, "c": "GR", "cat": "深度睡眠", "tags": ["助眠"], "cat_id": "sleep"}, {"n": "Radio Art - Guitar for Sleep", "u": "https://air.radioart.online/fGuitar_for_sleep.mp3", "b": 96, "c": "GR", "cat": "深度睡眠", "tags": ["助眠", "吉他"], "cat_id": "sleep"}, {"n": "0R - SPA LOUNGE || Relax, Spa, Calm, Meditation, Nature, Amb", "u": "https://0nlineradio.stream42.radiohost.de/lounge-spa-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTY1JmQ9OTZhMDc2M2EyMzE3NjFjMWE5Y2Q", "b": 192, "c": "DE", "cat": "冥想正念", "tags": ["冥想", "自然声", "水疗", "慵懒"], "cat_id": "meditation"}, {"n": "1st Greek New Age FLAC Radio", "u": "https://stream.newageradio.gr/listen/hq/radio.mp3", "b": 128, "c": "GR", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "7 Rays Radio", "u": "https://7rays.stream.laut.fm/7rays", "b": 128, "c": "UA", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Ayurveda Lounge", "u": "https://ayurveda-lounge.stream.laut.fm/ayurveda-lounge?t302=2026-10-22_20-44-26&uuid=de929121-9399-bb0b-7416-b957bb83a23a", "b": 128, "c": "DE", "cat": "冥想正念", "tags": ["冥想", "慵懒"], "cat_id": "meditation"}, {"n": "Classicnl Mind Radio", "u": "https://stream.classic.nl/classicnl-mindradio.mp3", "b": 256, "c": "NL", "cat": "冥想正念", "tags": ["冥想", "高音质"], "cat_id": "meditation"}, {"n": "EPIC CLASSICAL - Classical Meditation", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-meditation?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTY0JmQ9OTkzZDgxY2IyYWFlNWU1ODU5MTQ", "b": 192, "c": "DE", "cat": "冥想正念", "tags": ["冥想", "古典", "高音质"], "cat_id": "meditation"}, {"n": "FluxFM Yoga Sounds | 64k MP3", "u": "https://fluxfm.streamabc.net/flx-yogasounds-mp3-320-4387219?sABC=6nqn5n15%230%23q382302qrp0sn6srrp7nnoso6q45297n%23fgernzf.syhksz.qr&aw_0_1st.playerid=streams.fluxfm.de&amsparams=playerid:streams.fluxfm.de;skey:1792694805", "b": 320, "c": "DE", "cat": "冥想正念", "tags": ["冥想", "高音质"], "cat_id": "meditation"}, {"n": "Mahakatha Radio", "u": "https://mahakatharadio.com/api/station/live.mp3", "b": 320, "c": "IN", "cat": "冥想正念", "tags": ["冥想", "高音质"], "cat_id": "meditation"}, {"n": "Mantra Radio", "u": "https://whsh4u-panel.com/proxy/gsedemag?mp=/stream", "b": 32, "c": "LT", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Music Radio Zen", "u": "https://radio.musicradio.ai/listen/music_radio_zen/radio.mp3", "b": 192, "c": "CH", "cat": "冥想正念", "tags": ["冥想", "高音质"], "cat_id": "meditation"}, {"n": "Positively Calm -om", "u": "https://streaming.positivity.radio/pr/calm/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Calm Kids -om", "u": "https://streaming.positivity.radio/pr/calmkids/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Calming 396Hz -om", "u": "https://streaming.positivity.radio/pr/calming/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Compassion 639Hz -om", "u": "https://streaming.positivity.radio/pr/compassion/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Detox 741Hz -om", "u": "https://streaming.positivity.radio/pr/detox/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Easy -om", "u": "https://streaming.positivity.radio/pr/posieasy/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Energy -om", "u": "https://streaming.positivity.radio/pr/energy/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Enlightening 936Hz -om", "u": "https://streaming.positivity.radio/pr/enlightening/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Healing 285Hz -om", "u": "https://streaming.positivity.radio/pr/healing/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Intuition 852Hz -om", "u": "https://streaming.positivity.radio/pr/intuition/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Massage -om", "u": "https://streaming.positivity.radio/pr/massage/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想", "水疗"], "cat_id": "meditation"}, {"n": "Positively Meditation -om", "u": "https://streaming.positivity.radio/pr/posimeditation/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Motivation -om", "u": "https://streaming.positivity.radio/pr/motivation/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Pain Relief 174Hz -om", "u": "https://streaming.positivity.radio/pr/painrelief/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Peaceful 432Hz -om", "u": "https://streaming.positivity.radio/pr/posipeaceful/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Reiki -om", "u": "https://streaming.positivity.radio/pr/reiki/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Rejuvenate 528 Hz -om", "u": "https://streaming.positivity.radio/pr/rejuvenate/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Relaxation -om", "u": "https://streaming.positivity.radio/pr/relaxation/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Relaxing Workout -om", "u": "https://streaming.positivity.radio/pr/workoutrelax/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Sound Bath -om", "u": "https://streaming.positivity.radio/pr/posisoundbath/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Spa -om", "u": "https://streaming.positivity.radio/pr/spa/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想", "水疗"], "cat_id": "meditation"}, {"n": "Positively Stress Relief -om", "u": "https://streaming.positivity.radio/pr/stressrelief/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Uplifting 417Hz -om", "u": "https://streaming.positivity.radio/pr/uplifting/icecast.audio", "b": 128, "c": "AE", "cat": "疗愈频率", "tags": ["频率", "冥想"], "cat_id": "freq"}, {"n": "Positively Vibe -om", "u": "https://streaming.positivity.radio/pr/posivibe/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Positively Vibrant -om", "u": "https://streaming.positivity.radio/pr/vibrant/icecast.audio", "b": 128, "c": "AE", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Powerstation Buddha", "u": "https://media2.hostin.cc/psb.mp3", "b": 128, "c": "NL", "cat": "冥想正念", "tags": ["冥想"], "cat_id": "meditation"}, {"n": "Symphoniya Wave — Symphoniya.com", "u": "https://symphoniyawave.ice.infomaniak.ch/symphoniyawave-128.mp3", "b": 128, "c": "CH", "cat": "冥想正念", "tags": ["冥想", "氛围", "古典"], "cat_id": "meditation"}, {"n": "World Buddhist Radio", "u": "https://26343.live.streamtheworld.com/SAM11AAC025.mp3", "b": 64, "c": "AU", "cat": "冥想正念", "tags": ["冥想", "世界风"], "cat_id": "meditation"}, {"n": "Ambi Nature Radio", "u": "https://nature-rex.radioca.st/stream", "b": 320, "c": "CH", "cat": "自然声场", "tags": ["自然声", "高音质"], "cat_id": "nature"}, {"n": "Epic Lounge - NATURE SOUNDS", "u": "https://0nlineradio.stream42.radiohost.de/lounge-nature-sounds?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDExJmQ9ZDMzMTQ3N2RiODBhZjllNDY3MTE", "b": 192, "c": "DE", "cat": "自然声场", "tags": ["自然声", "慵懒", "高音质"], "cat_id": "nature"}, {"n": "Naturmacher Radio", "u": "https://workloom.de/radio/live.mp3", "b": 192, "c": "DE", "cat": "自然声场", "tags": ["自然声", "高音质"], "cat_id": "nature"}, {"n": "Ambient Lounge on MixLive.net", "u": "https://free.rcast.net/200707", "b": 192, "c": "IE", "cat": "环境氛围", "tags": ["氛围", "慵懒", "高音质"], "cat_id": "ambient"}, {"n": "Ambiento", "u": "https://ambiento-adradio.radioca.st/128", "b": 128, "c": "RO", "cat": "环境氛围", "tags": ["氛围"], "cat_id": "ambient"}, {"n": "Ambiland", "u": "https://radio.ambiland.space/live.mp3?src=radio-browser", "b": 128, "c": "SI", "cat": "环境氛围", "tags": ["氛围"], "cat_id": "ambient"}, {"n": "Ambiland Spatial", "u": "https://radio.ambiland.space/spatial.mp3?src=radio-browser", "b": 128, "c": "SI", "cat": "环境氛围", "tags": ["氛围", "水疗"], "cat_id": "ambient"}, {"n": "Auralis Radio", "u": "https://auralis-radio.com/radio.mp3", "b": 320, "c": "SE", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "Candelight", "u": "https://22323.live.streamtheworld.com/CANDLELIGHT_SC", "b": 128, "c": "NL", "cat": "环境氛围", "tags": ["氛围"], "cat_id": "ambient"}, {"n": "DressFM (New Yorker Global)", "u": "https://dressfm.streamabc.net/flx-dressfmglobal-mp3-320-7031713?sABC=6nqn59n8%230%232337064p2051n4q1n39o4r7sppq8r391%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1792694696", "b": 320, "c": "DE", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "Emigmatic Robot", "u": "https://listen2.myradio24.com/8226", "b": 256, "c": "RU", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "FluxFM traumerei | 320k MP3", "u": "https://51-75-13-109-fd35d7.sfn.edge-ovh-gra5.streams.radiosphere.io/557b7263-9216-46b5-a813-a156ffbc9acb/channels/145ed775-a18c-4c0c-8153-39f71690f457/stream.mp3?source=fluxmusic.api.radiosphere.io&quality=10", "b": 256, "c": "DE", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "FluxFM traumerei | 64k MP3", "u": "https://135-125-135-127-85878c.sfn.edge-ovh-de1.streams.radiosphere.io/557b7263-9216-46b5-a813-a156ffbc9acb/channels/145ed775-a18c-4c0c-8153-39f71690f457/stream.mp3?source=fluxmusic.api.radiosphere.io&quality=1", "b": 256, "c": "DE", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "Ianos Radio", "u": "https://radio.streamings.gr/proxy/feelmusic2021?mp=/stream", "b": 256, "c": "GR", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "Mind Fuel Radio · Ambient", "u": "https://141-144-200-199.nip.io/radio.mp3", "b": 128, "c": "RO", "cat": "环境氛围", "tags": ["氛围"], "cat_id": "ambient"}, {"n": "Polymia Radio", "u": "https://radio.ndnlmusic.com/stream", "b": 192, "c": "RS", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "RadiAura", "u": "https://stream.radiaura.net/station-12a6e82e-a8f1-4cc6-8c37-80d73b0582e2", "b": 320, "c": "US", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "WorldTree", "u": "https://free.rcast.net/1018259", "b": 192, "c": "DE", "cat": "环境氛围", "tags": ["氛围", "世界风", "高音质"], "cat_id": "ambient"}, {"n": "moonquito radio", "u": "https://radio.das.pub/stream.mp3", "b": 192, "c": "DE", "cat": "环境氛围", "tags": ["氛围", "高音质"], "cat_id": "ambient"}, {"n": "0R - MOZART - CLASSICAL || Orchestra, Piano, Strings, Chambe", "u": "https://0nlineradio.stream39.radiohost.de/0r-mozart?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc2JmQ9ZDU0OWU4ZTdhZDk4MWUxYmUyMDE", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "古典", "高音质"], "cat_id": "piano"}, {"n": "0R - PIANO JAZZ LOUNGE || Jazz, Piano, Lounge, Smooth, Chill", "u": "https://0nlineradio.stream42.radiohost.de/lounge-piano-jazz-bar?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTcyJmQ9ODk2ZTBiYWJjNmVjMDY3ZjY3YjU", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "爵士", "慵懒", "高音质"], "cat_id": "piano"}, {"n": "0R - ROMANTIC PIANO || Piano, Romantic, Soft, Classical, Bal", "u": "https://0nlineradio.stream39.radiohost.de/piano-romantic-piano?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc1JmQ9Y2VjOTE3NWZhOWFjODI2ZDhmY2Q", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "古典", "高音质"], "cat_id": "piano"}, {"n": "1.fm - Calming Piano", "u": "https://strm112.1.fm/gospel_mobile_mp3", "b": 256, "c": "CH", "cat": "钢琴独奏", "tags": ["钢琴", "高音质"], "cat_id": "piano"}, {"n": "CHILLOUT PIANO by Epic Piano", "u": "https://0nlineradio.stream39.radiohost.de/piano-chillout-piano?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDE3JmQ9NDNkNmYzYTc1ZTgxNDllN2ZkNTQ", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "慵懒", "高音质"], "cat_id": "piano"}, {"n": "EPIC CLASSICAL - Classical Piano", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-piano?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc5JmQ9NmI2NzM1NWU1OTU0ZmM2OGM1ZDM", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "古典", "高音质"], "cat_id": "piano"}, {"n": "Epic Lounge - PIANO & JAZZ BAR", "u": "https://0nlineradio.stream42.radiohost.de/lounge-piano-jazz-bar?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDcxJmQ9ZjEzMTE4MjBiNTk4YjE3MDczNzE", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "爵士", "慵懒", "高音质"], "cat_id": "piano"}, {"n": "MODERN PIANO by Epic Piano", "u": "https://0nlineradio.stream39.radiohost.de/piano-modern-piano?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDkxJmQ9ODA0NmI0ZDhmNTg4Y2FiNWIwYzI", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "高音质"], "cat_id": "piano"}, {"n": "SOLO PIANO by Epic Piano", "u": "https://0nlineradio.stream42.radiohost.de/piano-solo-piano?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDIzJmQ9NjM5NzFlMGRiNzJkNTdkNTlkN2Q", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "高音质"], "cat_id": "piano"}, {"n": "The River Of Calm", "u": "https://listen.radioking.com/radio/49831/stream/86743", "b": 128, "c": "US", "cat": "钢琴独奏", "tags": ["钢琴"], "cat_id": "piano"}, {"n": "__SOLOPIANO__ by rautemusik (rm.fm)", "u": "https://rautemusik.stream37.radiohost.de/solopiano?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDE5JmQ9ZjkyNjIwMzE2YjgxMDY1MmIwZTI", "b": 192, "c": "DE", "cat": "钢琴独奏", "tags": ["钢琴", "高音质"], "cat_id": "piano"}, {"n": "0R - BEETHOVEN - CLASSICAL || Classical, Orchestra, Symphony", "u": "https://0nlineradio.stream39.radiohost.de/0r-beethoven?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDA0JmQ9OTU4ZDlkYjk5NjkwNjI4YzRkMzY", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "0R - CLASSICAL HOTEL LOUNGE - CLASSICAL || Classical, Lounge", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-hotel-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc2JmQ9MWZjNDdkZGJmZDJlNTEyNDc3M2I", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "慵懒", "高音质"], "cat_id": "classical"}, {"n": "CFMZ 96.3 \"The New Classical FM\"", "u": "https://prod-18-204-34-32.amperwave.net/mzmedia-cfmzfmmp3-ibc2?session-id=c86b5d1014cb421afaf002921a9627a6", "b": 128, "c": "CA", "cat": "古典跨界", "tags": ["古典"], "cat_id": "classical"}, {"n": "Classical Radio - CALM", "u": "https://drive.uber.radio/uber/crcalm/icecast.audio", "b": 128, "c": "AE", "cat": "古典跨界", "tags": ["古典"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Background Music", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-background-music?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDA2JmQ9NWQxNWI4ZjFmZjQ3YmZjZjMxOTU", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Chillout", "u": "https://0nlineradio.stream42.radiohost.de/classical-classical-chillout?ref=liveradio&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTgzJmQ9OTQ3YjNmYjg4NjJhZjQwMzg0YTQ", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "慵懒", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Coffee Bar", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-coffee-bar?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDAwJmQ9NTM5NGU3YTY4NTVlMTQ0NWI0MjY", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Dinner", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-dinner?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDc1JmQ9ODc4NDRmN2Y3NWYxODNmNmVhOGI", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Guitar", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-guitar?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDE1JmQ9NmMyMTE1ZDBkYzAyMzA1MDZmNmE", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "吉他", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Hotel Lounge", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-hotel-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg5JmQ9YzhmMjVhMGM1YzQ0ODA0ODQxMzE", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "慵懒", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Lounge", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTk5JmQ9ZGVlNjZhNjY2ODAyM2FmODRjZGU", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "慵懒", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Love Music", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-love-music?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTkzJmQ9MmIzNGEwNTA5NzI5ZDRkNDFmYzk", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Oldies", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-oldies?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTk2JmQ9Y2VmZjdmNjc3YTc3NmNhZWEwNGM", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Pan Flute", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-pan-flute?ref=liveradio&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTgzJmQ9MzEwZDNkNDM0MzVjZjkxYWU1MGI", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Relax", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-relax?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTkxJmQ9ZGIyMTk4OGEzZTIzYTg2YTZhOTc", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Study", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-study?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTgyJmQ9YTY2NDA3OTdkYThiYWQ2NTk1ZDQ", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "专注", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Sunrise", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-sunrise?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDAyJmQ9NTk3ZmYyZmM5ZWFkNzM2YTQ1MWE", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "高音质"], "cat_id": "classical"}, {"n": "EPIC CLASSICAL - Classical Violin", "u": "https://0nlineradio.stream39.radiohost.de/classical-classical-violin?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg3JmQ9YjY0ODgwM2FlN2Q4MzhlNDc3ODk", "b": 192, "c": "DE", "cat": "古典跨界", "tags": ["古典", "小提琴", "高音质"], "cat_id": "classical"}, {"n": "0R - COFFEE LOUNGE || Background Music, Jazz, Lounge, Chill,", "u": "https://0nlineradio.stream39.radiohost.de/lounge-coffee-bar-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTczJmQ9MWU5ZGEyYTAzZDRkMWQwMjAzZmM", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "慵懒", "高音质"], "cat_id": "jazz"}, {"n": "0R - DINNER LOUNGE || Lounge, Chill, Jazz, Soft Music, Acous", "u": "https://0nlineradio.stream42.radiohost.de/lounge-dinner-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc4JmQ9NjA2MTgyOGVjYjgxMDEzMGRmZDg", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "慵懒", "高音质"], "cat_id": "jazz"}, {"n": "0R - HOTEL LOUNGE || Chill, Jazz, Smooth, Relax, Soft Music,", "u": "https://0nlineradio.stream39.radiohost.de/lounge-hotel-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc0JmQ9NjViNWNlYWJjODE5MzgwMDZkN2E", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "慵懒", "高音质"], "cat_id": "jazz"}, {"n": "0R - RESTAURANT LOUNGE || Lounge, Jazz, Chill, Soft Music, B", "u": "https://0nlineradio.stream39.radiohost.de/lounge-restaurant-lounge?ref=radio-browser26&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc2JmQ9MWY0MjliODRmNTYzMGEwMWVhYjk", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "慵懒", "高音质"], "cat_id": "jazz"}, {"n": "181.FM - Smooth AC", "u": "https://listen.181fm.com/181-smoothac_128k.mp3", "b": 128, "c": "US", "cat": "爵士蓝调", "tags": ["爵士"], "cat_id": "jazz"}, {"n": "Ella Radio - Christmas Jazz", "u": "https://ella.stream46.radiohost.de/ella-christmas-jazz_mp3-192?ref=radio-browser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDc1JmQ9YzY2ZjcyZTQwNTRiOTU4YmY5NDk", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "高音质"], "cat_id": "jazz"}, {"n": "Ella Radio - Smooth Lounge", "u": "https://ella.stream46.radiohost.de/ella-smooth-lounge_mp3-192?ref=radio-browser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDczJmQ9MjI2YzBhZjFjZjJiOWYzY2FhODI", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "慵懒", "高音质"], "cat_id": "jazz"}, {"n": "Ella Radio - Till Brönner", "u": "https://ella.stream46.radiohost.de/ella-till-bronner_mp3-192?ref=radio-browser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDc4JmQ9ODVhYThiYTFlMGQxMTE0NTUyNjM", "b": 192, "c": "DE", "cat": "爵士蓝调", "tags": ["爵士", "小提琴"], "cat_id": "jazz"}, {"n": "Jazz Crusader", "u": "https://jazzcrusader.stream.laut.fm/jazzcrusader", "b": 128, "c": "ES", "cat": "爵士蓝调", "tags": ["爵士"], "cat_id": "jazz"}, {"n": "Smooth Chill", "u": "https://media-ssl.musicradio.com/ChillMP3", "b": 128, "c": "GB", "cat": "爵士蓝调", "tags": ["爵士", "慵懒"], "cat_id": "jazz"}, {"n": "Smooth Jazz CD 101.9", "u": "https://das-edge62-live365-dal03.cdnstream.com/a43749", "b": 128, "c": "US", "cat": "爵士蓝调", "tags": ["爵士"], "cat_id": "jazz"}, {"n": "Smooth Relax", "u": "https://icecast.thisisdax.com/SmoothRelaxMP3", "b": 128, "c": "GB", "cat": "爵士蓝调", "tags": ["爵士"], "cat_id": "jazz"}, {"n": "Smooth Tyne & Wear", "u": "https://media-ice.musicradio.com/SmoothNorthEastNMP3", "b": 128, "c": "GB", "cat": "爵士蓝调", "tags": ["爵士"], "cat_id": "jazz"}, {"n": "#1 Splash Spa", "u": "https://ais-sa2.cdnstream1.com/2347_128.mp3", "b": 128, "c": "ES", "cat": "Spa水疗", "tags": ["水疗"], "cat_id": "spa"}, {"n": "Epic Lounge - Massage Lounge", "u": "https://0nlineradio.stream42.radiohost.de/lounge-massage-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDk3JmQ9OTJmZGU3MDA5N2ZhMzg4YWE3M2I", "b": 192, "c": "DE", "cat": "Spa水疗", "tags": ["水疗", "慵懒", "高音质"], "cat_id": "spa"}, {"n": "Epic Lounge - SPA LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-spa-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg2JmQ9MDM3YjlmMGY5OTEzYzg5MmIzNWM", "b": 192, "c": "DE", "cat": "Spa水疗", "tags": ["水疗", "慵懒", "高音质"], "cat_id": "spa"}, {"n": "WellHeart London", "u": "https://wellheart.londonviberadio.com/stream", "b": 192, "c": "GB", "cat": "Spa水疗", "tags": ["水疗", "高音质"], "cat_id": "spa"}, {"n": "0nlineradio LO-FI", "u": "https://0nlineradio.stream39.radiohost.de/0r-lo-fi?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDA1JmQ9NTY2YTE5NzJkZTY4YjUzMGYyNGM", "b": 192, "c": "DE", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "FMV FIT Radio Focus", "u": "https://radio.webicdp.com/listen/fmvfitradiofocus/radio.mp3", "b": 192, "c": "RO", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "Kalizo Radio Lo-fi", "u": "https://azc.rdstream-5677.dez.ovh/listen/chillofi/radio.mp3", "b": 192, "c": "FR", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "Radio Art - Deep Focus & Concentration", "u": "https://air.radioart.online/fDeep_focus.mp3", "b": 96, "c": "GR", "cat": "专注学习", "tags": ["专注"], "cat_id": "focus"}, {"n": "Slow Focus | NTS", "u": "https://audio-edge-qse4n.yyz.g.radiomast.io/dfc76352-cda6-4a95-85dd-6f6609f83ba2", "b": 256, "c": "GB", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "Steady State Radio", "u": "https://radio.steadystateradio.com/listen/steady_state/radio.mp3", "b": 128, "c": "AR", "cat": "专注学习", "tags": ["专注"], "cat_id": "focus"}, {"n": "__STUDY__ by rautemusik (rm.fm)", "u": "https://rautemusik.stream17.radiohost.de/study?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDg0JmQ9MWFhMTEzNmRjMzdiODZhOTg3YmU", "b": 192, "c": "DE", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "b3cks-radio", "u": "https://radio.b3ck.com/listen/b3cks-radio/radio.mp3", "b": 192, "c": "US", "cat": "专注学习", "tags": ["专注", "高音质"], "cat_id": "focus"}, {"n": "Cafè Del Mar Collection", "u": "https://n03-us2.rcs.revma.com/bn68enmp81uvv.xspf?rj-ttl=5&rj-tok=AAABoWT4T1oAMLNcxV7Lj0mmNw", "b": 128, "c": "IT", "cat": "世界音乐", "tags": ["世界风"], "cat_id": "world"}, {"n": "Café del Mar", "u": "https://streams.radio.co/se1a320b47/listen", "b": 192, "c": "ES", "cat": "世界音乐", "tags": ["世界风", "高音质"], "cat_id": "world"}, {"n": "Chillout Ibiza FM", "u": "https://edge3.peta.live365.net/b05055_128mp3", "b": 192, "c": "GB", "cat": "世界音乐", "tags": ["慵懒", "世界风", "高音质"], "cat_id": "world"}, {"n": "MIBL Radio", "u": "https://www.miblradio.com.au/mibl", "b": 320, "c": "AU", "cat": "世界音乐", "tags": ["世界风", "高音质"], "cat_id": "world"}, {"n": "MIBL Radio — Instrumental", "u": "https://www.miblradio.com.au/mibl2", "b": 320, "c": "AU", "cat": "世界音乐", "tags": ["世界风", "纯音乐", "高音质"], "cat_id": "world"}, {"n": "Radio Gaia", "u": "https://strm112.1.fm/radiogaia_128", "b": 256, "c": "CH", "cat": "世界音乐", "tags": ["世界风", "高音质"], "cat_id": "world"}, {"n": "Refuge Worldwide", "u": "https://streaming.radio.co/s3699c5e49/listen", "b": 192, "c": "DE", "cat": "世界音乐", "tags": ["世界风", "高音质"], "cat_id": "world"}, {"n": "#1 Splash Coffee", "u": "https://ais-sa2.cdnstream1.com/2345_128.mp3", "b": 128, "c": "ES", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "#1 Splash Lounge", "u": "https://ais-sa2.cdnstream1.com/2209_128.mp3", "b": 128, "c": "ES", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "0nlineradio CHILLOUT", "u": "https://0nlineradio.stream39.radiohost.de/0r-chillout?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDEzJmQ9ZDU2YTE5NDdjNTdhZThkYWI1OWE", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "1LIVE Chillout", "u": "https://d141.rndfnk.com/ard/wdr/1live/chillout/mp3/128/stream.mp3?cid=01GRBW9YMFF3AKBC3JQ513E69J&sid=3L3tqNODqGSqdd4QhnMXEnUotzF&token=P07LwwopvSImfd6aV1Q_y0CPEIqcrmSrCzQwy4OAAzs&tvf=Rl0g6QkC4RhkMTQxLnJuZGZuay5jb20", "b": 128, "c": "DE", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "94.3 Lite FM", "u": "https://prod-3-237-98-35.amperwave.net/townsquare-wkxpfmmp3-ibc3?session-id=e629d192e4834983c662c8502ee6c26b", "b": 64, "c": "US", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Absolut Relax", "u": "https://edge72.live-sm.absolutradio.de/absolut-relax/stream/mp3", "b": 128, "c": "DE", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "COOLFM Chill", "u": "https://mediagw.e-tiger.net/stream/zc24", "b": 128, "c": "HU", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Cacao-Radio", "u": "https://stream10.vestaradio.com/Cacao-Radio?.mp3", "b": 128, "c": "FR", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Chill Mode Radio (USA) 128k mp3", "u": "https://usa14.fastcast4u.com/proxy/chillmode?mp=/1", "b": 128, "c": "US", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "DREAMER", "u": "https://cast1.asurahosting.com/proxy/ermis/stream", "b": 192, "c": "GR", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Deluxe Radio Bulgaria | HQ", "u": "https://play.radiomaxxfm.com/deluxe-high", "b": 192, "c": "BG", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - CHILLOUT LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-chillout-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg2JmQ9YzM1ZTY4NTY3MDllN2JkMjVkZTk", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - COCKTAIL LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-cocktail-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg4JmQ9YjBkMjQ4NWJkNWMwMTM1YzhlYWM", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - COFFEE BAR LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-coffee-bar-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDAyJmQ9MGY4ZmIwNzhkYTU1NmNmY2IzNWY", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - DINNER LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-dinner-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTk4JmQ9M2Q0OTkyNzllODRkMjYwZjRmN2U", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - FRENCH CAFÉ LOUNGE", "u": "https://0nlineradio.stream42.radiohost.de/lounge-french-cafe-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDczJmQ9MzNiNDJmZmMzMDVkNDMyZDAxZDA", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - LOUNGE COVERS", "u": "https://0nlineradio.stream39.radiohost.de/lounge-lounge-covers?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTk0JmQ9MzNkMTJhOWE2OGY0MTg3ZWIzYjc", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - NEW YORK LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-new-york-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTkyJmQ9MTAzODI0MGI2MWY1YzMzNjI4YTc", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - POOLSIDE LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-poolside-lounge?ref=streema&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDAwJmQ9OGY3MTdjNTU1M2VmZTdiOWRkNDc", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - RESTAURANT LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-restaurant-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTkyJmQ9MTRlYzNkOWI0MzU2OTIzNzMwYTU", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - SUMMER LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-summer-lounge?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTkzJmQ9MjY5OWJmMWUwYjAwZmMwZjZjZTg", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Epic Lounge - WORKDAY LOUNGE", "u": "https://0nlineradio.stream39.radiohost.de/lounge-workday-lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTg2JmQ9OWJhZWE0ZmJlOWE1YWM3YTZhNjE", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "FluxFM Chillout Radio | 64k MP3", "u": "https://fluxfm.streamabc.net/flx-chillout-mp3-320-6160841?sABC=6nqn59nr%230%232337064p2051n4q1n39o4r7sppq8r391%23fgernzf.syhksz.qr&aw_0_1st.playerid=streams.fluxfm.de&amsparams=playerid:streams.fluxfm.de;skey:1792694702", "b": 320, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "FluxFM Electronic Chillout | 320k MP3", "u": "https://51-75-13-109-fd35d7.sfn.edge-ovh-gra5.streams.radiosphere.io/557b7263-9216-46b5-a813-a156ffbc9acb/channels/aa1a53ce-7743-444d-a0b9-115ba01c7321/stream.mp3?source=fluxmusic.api.radiosphere.io&quality=10", "b": 256, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "FluxFM Electronic Chillout | 64k MP3", "u": "https://135-125-135-127-85878c.sfn.edge-ovh-de1.streams.radiosphere.io/557b7263-9216-46b5-a813-a156ffbc9acb/channels/aa1a53ce-7743-444d-a0b9-115ba01c7321/stream.mp3?source=fluxmusic.api.radiosphere.io&quality=1", "b": 256, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Food and Lounge", "u": "https://food-and-lounge.stream.laut.fm/food-and-lounge?t302=2026-10-22_20-46-15&uuid=ebb6d944-c71a-0bd0-4890-a47f4f47089f", "b": 128, "c": "NL", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Hotmix Lounge", "u": "https://streaming.hotmixradio.com/geoblock.mp3", "b": 128, "c": "FR", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Life Chill Music", "u": "https://usa6.fastcast4u.com/proxy/wsjfhd?mp=/1", "b": 128, "c": "LT", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Lounge FM", "u": "https://cast.mediaonline.net.ua/loungefm320", "b": 320, "c": "UA", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Lounge FM Chill Out", "u": "https://cast.mediaonline.net.ua/chillout320", "b": 320, "c": "UA", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Lounge FM Terrace", "u": "https://cast.mediaonline.net.ua/terrace320", "b": 320, "c": "UA", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Lounge King", "u": "https://cento02.mipanelradio.com/proxy/loungeki?mp=/stream", "b": 96, "c": "MX", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Music Radio Chillout", "u": "https://radio.musicradio.ai/listen/music_radio_chillout/radio.mp3", "b": 192, "c": "CH", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Palmera Blanca radio - Daystream", "u": "https://daystream.palmerablanca.com/daystream-128.mp3", "b": 128, "c": "KZ", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "PerfectMoods – 24/7 Quality Lounge", "u": "https://listen.radioking.com/radio/64968/stream/104227", "b": 320, "c": "NL", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "RADIO DIMENSIONE RELAX", "u": "https://az1.mediacp.eu/listen/radiodimensionerelax/radio.mp3", "b": 128, "c": "IT", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "RADIO PSR Relax", "u": "https://regiocast.streamabc.net/regc-psrrelax9917959-mp3-192-7369155?sABC=6nq3n267%230%23nq59s62359o2nr38nsp8150610pq18p9%23fgernzf.enqvbcfe.qr&aw_0_1st.playerid=streams.radiopsr.de&amsparams=playerid:streams.radiopsr.de;skey:1792254567", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "REYFM - #chillout", "u": "https://reyfm.stream17.radiohost.de/reyfm-original_mp3-192?upd-meta&upd-scheme=https&_art=dD0xNzkyNjk1MDY0JmQ9ZjBlMzYyMGViMmIwYmNkZWZjZjg", "b": 192, "c": "", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "RT1 Relax", "u": "https://edge72.streamonkey.net/rt1-ch23/stream/mp3?aggregator=radiobrowser&aw_0_1st.playerid=radiobrowser", "b": 128, "c": "DE", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "RadiOzora Chill", "u": "https://chill.out.airtime.pro/chill_a", "b": 192, "c": "HU", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Radio Bellissima Relax Playlist", "u": "https://strw3.openstream.co/816?aw_0_1st.collectionid%3D3607%26stationId%3D3607%26publisherId%3D840%26k%3D1792694715", "b": 128, "c": "CA", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Radio Relax", "u": "https://online.radiorelax.ua/RadioRelax", "b": 128, "c": "UA", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Relax FM Chillout", "u": "https://pub0201.101.ru/stream/trust/mp3/128/24?", "b": 128, "c": "RU", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Russian Lounge", "u": "https://muzdolet.com/radio.mp3", "b": 192, "c": "RU", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Seyra Lounge — Signal City", "u": "https://signalcity.tv/radio/seyra.mp3", "b": 48, "c": "US", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Special-Radio", "u": "https://special-radio.stream.laut.fm/special-radio?t302=2026-10-22_03-00-48&uuid=a80f4515-36b9-9b9c-b039-1ac3b91fbd08", "b": 128, "c": "DE", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "StarBox Easy", "u": "https://drive.uber.radio/uber/starboxeasy/icecast.audio", "b": 128, "c": "AE", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Sunset Chillout Lounge", "u": "https://listen.radioking.com/radio/571682/stream/631712", "b": 192, "c": "US", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "Sunshine Live - Calm Flow by Karmaloft", "u": "https://sunsl.streamabc.net/sunsl-sslcalmflow-mp3-192-1521706?sABC=6nqn59rs%230%23s714853973oooq9snnr6r42qrso5np85%23&aw_0_1st.playerid=&amsparams=playerid:;skey:1792694767", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "TripHop.Radio", "u": "https://listen.adtonos.com/triphop-radio-live", "b": 128, "c": "GB", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Virgin Radio Chilled", "u": "https://assets.wireless.radio/audio/georestriction-barkers/virgin-stations.mp3", "b": 128, "c": "GB", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Zaycev.FM Relax", "u": "https://abs.zaycev.fm/relax128k", "b": 128, "c": "RU", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "__LOUNGE__ by rautemusik (rm.fm)", "u": "https://rautemusik.stream48.radiohost.de/lounge?ref=radiobrowser&upd-meta&upd-scheme=https&_art=dD0xNzkyNjk0OTc1JmQ9MzI3OTFjZjhkMjhmMzNlZjY5ZTM", "b": 192, "c": "DE", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "delicious.beach - formentera lounge radio", "u": "https://server31435.streamplus.de/;stream.mp3", "b": 128, "c": "ES", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "iLounge 24x7", "u": "https://ilounge.hgoor.duckdns.org/listen/ilounge24x7/radio.mp3", "b": 128, "c": "US", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "lounge-radio.com", "u": "https://fr1.streamhosting.ch/lounge128.mp3", "b": 128, "c": "CH", "cat": "Chillout", "tags": ["慵懒"], "cat_id": "chill"}, {"n": "Спокойное радио", "u": "https://listen9.myradio24.com/6262", "b": 320, "c": "RU", "cat": "Chillout", "tags": ["慵懒", "高音质"], "cat_id": "chill"}, {"n": "#1 Splash Love", "u": "https://ais-sa2.cdnstream1.com/2210_128.mp3", "b": 128, "c": "DE", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}, {"n": "Candlelight Radio", "u": "https://25233.live.streamtheworld.com:443/CANDLELIGHT.mp3", "b": 128, "c": "NL", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}, {"n": "Easy Radio", "u": "https://listen-nation.sharp-stream.com/breezyradiouk.mp3", "b": 128, "c": "GB", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}, {"n": "Infusion Radio", "u": "https://stream.dulcet.cloud/infusion", "b": 128, "c": "GB", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}, {"n": "KJBM Just Beautiful Music", "u": "https://das-edge93-live365-dal05.cdnstream.com/a72786", "b": 192, "c": "US", "cat": "氛围轻音乐", "tags": ["轻音乐", "高音质"], "cat_id": "easy"}, {"n": "Pepper 96.6", "u": "https://n08.radiojar.com/pepper?rj-ttl=5&rj-tok=AAABoWT4peUACmeE2b9BvsCQiw", "b": 192, "c": "GR", "cat": "氛围轻音乐", "tags": ["轻音乐", "高音质"], "cat_id": "easy"}, {"n": "Radio Art - Pregnancy Relaxation", "u": "https://live.radioart.com/fPregnancy_relaxation.mp3", "b": 96, "c": "GR", "cat": "氛围轻音乐", "tags": ["轻音乐", "助眠"], "cat_id": "easy"}, {"n": "Technikum City", "u": "https://stream.radiotechnikum.at/TECHCITY", "b": 128, "c": "AT", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}, {"n": "The Elegant Sound", "u": "https://ais-sa2.cdnstream1.com/2379_128.mp3", "b": 128, "c": "US", "cat": "氛围轻音乐", "tags": ["轻音乐"], "cat_id": "easy"}], "meta": {"total": 200, "verified": "2026-10-23", "note": "全部电台经 2026-10-23 实测可播；分类依据 Radio Browser API 标签与台名关键词交叉核验"}};
+    </script>
+    <script>
+    (function(){
+      "use strict";
+      var ICONS = {
+        all:'<circle cx="12" cy="12" r="2.2"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 19.2a10.4 10.4 0 0 1 0-14.4M19.2 4.8a10.4 10.4 0 0 1 0 14.4"/>',
+        moon:'<path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/><path d="M17.5 4.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
+        lotus:'<path d="M12 20c-4.6 0-7.8-2.2-9-5.5 2.8-.3 5 .6 6.6 2.3C8.7 13.6 9.9 9.7 12 7c2.1 2.7 3.3 6.6 2.4 9.8 1.6-1.7 3.8-2.6 6.6-2.3-1.2 3.3-4.4 5.5-9 5.5z"/><path d="M5 20.5h14"/>',
+        wave:'<path d="M2 9c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3"/><path d="M2 15.5c2.5 0 2.5 3 5 3s2.5-3 5-3 2.5 3 5 3 2.5-3 5-3" opacity=".45"/>',
+        leaf:'<path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-13.5 15"/><path d="M5 19c2-5.5 5.5-9 10-11"/>',
+        cloud:'<path d="M7 18.5h9.5a4.3 4.3 0 0 0 .8-8.5A6 6 0 0 0 5.7 12 3.8 3.8 0 0 0 7 18.5z"/>',
+        keys:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v8M12 5v8M16.5 5v8M3 13h18"/>',
+        violin:'<path d="M14.5 3.5l6 6M15.5 2.5a2.4 2.4 0 0 1 3 3"/><path d="M13.8 8.2l2 2c1 1.9.4 3.4-1 4.4 1.3 2.3.2 5-2.3 5.9-2.9.9-6-1-6.4-3.9-.3-2.2 1-4 3-4.7-.4-1.7.3-3.3 2-4l2.7.3z"/>',
+        sax:'<path d="M6 3.5h4l-1 9.5c-.2 2.3.8 4 2.8 4.6L15 18.6"/><path d="M15 18.6a3.4 3.4 0 1 0 2.4-4.4L15 18.6z"/><path d="M17.4 14.2l2.1-2.7M10.5 8h2"/>',
+        drop:'<path d="M12 3.5c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2 3.4"/>',
+        lamp:'<path d="M9 3.5L4.5 12h9z"/><path d="M8.7 12v1.5M12 20.5H6M8.7 13.5L12 20.5"/><path d="M16.5 15.5a4.6 4.6 0 1 0 3 7.9" opacity="0"/>',
+        globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5S9.5 5.8 12 3.5z"/>',
+        sunset:'<path d="M6.5 16a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5V3.5M4.9 8.5l-1.4-1.4M19.1 8.5l1.4-1.4"/><path d="M3 16.5h18M5.5 20h13M12 13.5v-2"/>',
+        note:'<path d="M9 18.5V6l10-2v12"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+        heart:'<path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.4C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.6-3.5 6.9-8.5 10.9z"/>'
+      };
+      var COUNTRY = {DE:"德国",AE:"阿联酋",US:"美国",GB:"英国",GR:"希腊",CH:"瑞士",NL:"荷兰",ES:"西班牙",UA:"乌克兰",RU:"俄罗斯",IT:"意大利",AU:"澳大利亚",RO:"罗马尼亚",FR:"法国",LT:"立陶宛",SI:"斯洛文尼亚",CA:"加拿大",HU:"匈牙利",IN:"印度",IE:"爱尔兰",SE:"瑞典",RS:"塞尔维亚",AR:"阿根廷",BG:"保加利亚",MX:"墨西哥",KZ:"哈萨克斯坦",AT:"奥地利"};
+      function icon(name, cls){
+        return '<svg class="'+(cls||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||ICONS.note)+'</svg>';
+      }
+      function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+
+      var cats = DATA.categories, stations = DATA.stations;
+      var state = { cat:"all", q:"", current:-1, playing:false, failed:false };
+
+      /* 收藏：存本机浏览器，刷新不丢失 */
+      var FAV_KEY = "healing-radio-favs";
+      var favs = [];
+      try{
+        var saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+        if(Array.isArray(saved)) favs = saved.filter(function(u){ return typeof u === "string"; });
+      }catch(e){ favs = []; }
+      var favSet = {};
+      favs.forEach(function(u){ favSet[u] = true; });
+      function saveFavs(){ try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){} }
+      function isFav(s){ return !!favSet[s.u]; }
+      function toggleFav(i){
+        var s = stations[i]; if(!s) return;
+        if(favSet[s.u]){
+          delete favSet[s.u];
+          favs = favs.filter(function(u){ return u !== s.u; });
+          toast("已取消收藏");
+        }else{
+          favSet[s.u] = true;
+          favs.push(s.u);
+          toast("已收藏");
+        }
+        saveFavs(); updateFavBand(); renderList(); updateLCD();
+        if(state.cat === "fav") renderCard();
+      }
+      /* 双音频元素：audioA 建好就设 crossorigin 并一次性接入 Web Audio 分析器，只给 CORS 成功的台用（真频谱）；
+         audioB 是普通元素、永不进 Web Audio，给 CORS 失败的台用（模拟频谱）。audio 指向当前活动元素。 */
+      var audioA = document.getElementById("audioA");
+      var audioB = document.getElementById("audioB");
+      audioA.crossOrigin = "anonymous";
+      var audio = audioB;
+      var specMode = "sim";   /* sim = 模拟频谱 | real = analyser 真频谱 */
+      var tryingA = false;    /* 正在用 audioA 试播，等 CORS 结果 */
+      var actx = null, analyser = null, freqData = null;
+      function ensureCtx(){
+        if(actx){ if(actx.state === "suspended") actx.resume(); return; }
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        try{
+          var c = new AC();
+          var an = c.createAnalyser();
+          an.fftSize = 2048;
+          an.minDecibels = -90;
+          an.maxDecibels = -30;
+          an.smoothingTimeConstant = 0.6;
+          var srcNode = c.createMediaElementSource(audioA);
+          srcNode.connect(an);
+          an.connect(c.destination);
+          actx = c; analyser = an;
+          freqData = new Uint8Array(an.frequencyBinCount);
+        }catch(e){ actx = null; analyser = null; freqData = null; }
+      }
+      var listEl = document.getElementById("list");
+      var bandsEl = document.getElementById("bands");
+      var cardEl = document.getElementById("catcard");
+      var countEl = document.getElementById("listcount");
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function toast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){toastEl.classList.remove("show");},2600);
+      }
+
+      /* 每个波段有自己的频率，液晶屏上显示 */
+      function freqOf(id){
+        if(id === "fav") return 87.9;
+        if(id === "all") return 90.1;
+        var idx = 0, h = 0, i;
+        for(i = 0; i < cats.length; i++){ if(cats[i].id === id) idx = i; }
+        for(i = 0; i < id.length; i++){ h = (h * 31 + id.charCodeAt(i)) >>> 0; }
+        var jitter = ((h % 5) - 2) * 0.1;
+        return Math.round((88.3 + idx * 1.52 + jitter) * 10) / 10;
+      }
+
+      /* ---------- 液晶屏：台信息、状态、时钟、示波 ---------- */
+      var lcdEl = document.getElementById("lcd");
+      var lcdFreq = document.getElementById("lcdFreq");
+      var lcdName = document.getElementById("lcdName");
+      var lcdMeta = document.getElementById("lcdMeta");
+      var lcdStat = document.getElementById("lcdStat");
+      var lcdSig = document.getElementById("lcdSig");
+      var lcdClock = document.getElementById("lcdClock");
+      var lcdState = "idle"; /* idle | loading | playing | paused | buffering | error */
+      function updateLCD(){
+        var s = state.current >= 0 ? stations[state.current] : null;
+        var fid = s ? s.cat_id : state.cat;
+        lcdFreq.innerHTML = "FM " + freqOf(fid).toFixed(1) + "<small>MHz</small>";
+        if(s){
+          lcdName.textContent = s.n;
+          lcdMeta.textContent = s.cat + " · " + (s.b ? s.b + " kbps" : "码率未知") + (s.c ? " · " + (COUNTRY[s.c] || s.c) : "");
+        }else if(state.cat === "all"){
+          lcdName.textContent = "全部声场";
+          lcdMeta.textContent = stations.length + " 个电台 · 13 个波段";
+        }else if(state.cat === "fav"){
+          lcdName.textContent = "我的收藏";
+          lcdMeta.textContent = favs.length + " 个电台";
+        }else{
+          var c = null;
+          cats.forEach(function(x){ if(x.id === state.cat) c = x; });
+          lcdName.textContent = c ? c.name : "疗愈电台";
+          lcdMeta.textContent = c ? (c.count + " 个电台 · " + c.for) : "";
+        }
+        var statMap = {idle:"待机", loading:"连接中", playing:"播放中", paused:"已暂停", buffering:"缓冲中", error:"播放失败"};
+        lcdStat.textContent = statMap[lcdState] || "待机";
+        var lv = lcdState === "playing" ? 4 : (lcdState === "loading" || lcdState === "buffering" || state.current >= 0) ? 3 : 2;
+        var bars = lcdSig.children;
+        for(var i = 0; i < bars.length; i++){ bars[i].className = i < lv ? "on" : ""; }
+        lcdEl.classList.toggle("playing", lcdState === "playing");
+        if(reduceMotion && typeof drawSpec === "function") drawSpec(1200);
+      }
+      /* ---------- 正在播放曲名：仅 8 个台开放 AzuraCast 公开接口（CORS *），
+         点选时 fetch 调一次取 now_playing.song，无定时轮询；其余台不显示该行，接口失败静默 ---------- */
+      var NOW_PLAYING = {
+        "NATURE RADIO SLEEP": "https://az1.mediacp.eu/api/nowplaying/natureradiosleep",
+        "1st Greek New Age FLAC Radio": "https://stream.newageradio.gr/api/nowplaying/hq",
+        "FMV FIT Radio Focus": "https://radio.webicdp.com/api/nowplaying/fmvfitradiofocus",
+        "Kalizo Radio Lo-fi": "https://azc.rdstream-5677.dez.ovh/api/nowplaying/chillofi",
+        "Steady State Radio": "https://radio.steadystateradio.com/api/nowplaying/steady_state",
+        "b3cks-radio": "https://radio.b3ck.com/api/nowplaying/b3cks-radio",
+        "RADIO DIMENSIONE RELAX": "https://az1.mediacp.eu/api/nowplaying/radiodimensionerelax",
+        "iLounge 24x7": "https://ilounge.hgoor.duckdns.org/api/nowplaying/ilounge24x7"
+      };
+      var npEl = document.getElementById("lcdNp");
+      var npTitle = document.getElementById("lcdNpTitle");
+      var npToken = 0;
+      function fetchNowPlaying(i){
+        var token = ++npToken; /* 快速切台时，旧请求返回不覆盖新台 */
+        npEl.classList.remove("show");
+        npTitle.textContent = "";
+        var s = stations[i];
+        var url = s ? NOW_PLAYING[s.n] : null;
+        if(!url || typeof fetch !== "function") return;
+        fetch(url).then(function(r){ return r.json(); }).then(function(d){
+          if(token !== npToken || state.current !== i) return;
+          var song = d && d.now_playing && d.now_playing.song;
+          if(!song) return;
+          var parts = [];
+          if(song.artist && String(song.artist).replace(/\s+/g,"")) parts.push(String(song.artist));
+          if(song.title && String(song.title).replace(/\s+/g,"")) parts.push(String(song.title));
+          var text = parts.join(" - ");
+          if(!text) return;
+          npTitle.textContent = text;
+          npTitle.setAttribute("title", text);
+          npEl.classList.add("show");
+        }).catch(function(){ /* 接口不可用时静默，不显示曲名行 */ });
+      }
+
+      function tickClock(){
+        var d = new Date();
+        lcdClock.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      }
+      tickClock();
+      setInterval(tickClock, 20000);
+
+      /* 频谱柱形图：只借参考图的"柱形"形状，直接画在绿色液晶屏上，液晶绿单色呈现——
+         深绿分段柱、左右 dB 刻度、底部频率刻度，不另嵌深色屏。
+         音频流带 CORS 的台走 audioA + AnalyserNode 实时真频谱（32 柱按对数映射 60Hz–15kHz）；
+         没开 CORS 的台走 audioB，柱形用模拟频谱驱动（低频高、高频渐落、带节拍脉冲与峰值保持）；
+         暂停 / 待机时目标电平归零，柱子平滑落下。 */
+      var waveCvs = document.getElementById("wave");
+      var wctx = waveCvs.getContext("2d");
+      var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var NB = 32;                 /* 柱数 */
+      var DB_TOP = 6, DB_BOT = -30, DB_SPAN = DB_TOP - DB_BOT;
+      var DB_TICKS = [6, 0, -6, -18, -24];
+      var FREQ_LBL = ["60", "150", "400", "1K", "2.4K", "6K", "15K"];
+      var FREQ_POS = [0.032, 0.190, 0.360, 0.519, 0.671, 0.830, 0.989]; /* 对数频率轴位置 */
+      var barLvl = [], barPeak = [], barPh = [];
+      for(var bi = 0; bi < NB; bi++){
+        barLvl.push(DB_BOT); barPeak.push(DB_BOT);
+        barPh.push([Math.random() * 6.283, Math.random() * 6.283, .6 + Math.random() * .9, .5 + Math.random() * .8]);
+      }
+      function sizeWave(){
+        var r = waveCvs.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        waveCvs.width = Math.max(2, Math.round(r.width * dpr));
+        waveCvs.height = Math.max(2, Math.round(80 * dpr));
+      }
+      function segColor(db){
+        if(db >= 0) return "#10231a";
+        if(db >= -6) return "#17301f";
+        if(db >= -15) return "#1d3a24";
+        return "#24452b";
+      }
+      function drawSpec(t){
+        var w = waveCvs.width, h = waveCvs.height;
+        if(w < 4 || h < 4) return;
+        var k = h / 80; /* 以 CSS 80px 高为基准缩放 */
+        var padL = 25 * k, padR = 25 * k, padT = 5 * k, padB = 15 * k;
+        var pw = w - padL - padR, ph = h - padT - padB;
+        wctx.clearRect(0, 0, w, h);
+        function yOf(db){ return padT + (DB_TOP - db) / DB_SPAN * ph; }
+        /* 点阵网格：横线对齐 dB 刻度，竖线对齐频率刻度 */
+        wctx.fillStyle = "rgba(21,39,25,.16)";
+        var dot = Math.max(1, .8 * k), step = 4.2 * k, ti, fi, gx, gy;
+        for(ti = 0; ti < DB_TICKS.length; ti++){
+          gy = Math.round(yOf(DB_TICKS[ti]));
+          for(gx = padL; gx <= padL + pw; gx += step) wctx.fillRect(gx, gy, dot, dot);
+        }
+        wctx.fillStyle = "rgba(21,39,25,.09)";
+        for(fi = 0; fi < FREQ_POS.length; fi++){
+          gx = Math.round(padL + FREQ_POS[fi] * pw);
+          for(gy = padT; gy <= padT + ph; gy += step) wctx.fillRect(gx, gy, dot, dot);
+        }
+        /* 刻度文字：左右 dB、底部频率 */
+        wctx.font = (7.5 * k) + "px 'Share Tech Mono','Courier New',monospace";
+        wctx.fillStyle = "rgba(21,39,25,.82)";
+        wctx.textBaseline = "middle";
+        for(ti = 0; ti < DB_TICKS.length; ti++){
+          var lb = (DB_TICKS[ti] > 0 ? "+" : "") + DB_TICKS[ti];
+          wctx.textAlign = "right"; wctx.fillText(lb, padL - 4 * k, yOf(DB_TICKS[ti]));
+          wctx.textAlign = "left";  wctx.fillText(lb, w - padR + 4 * k, yOf(DB_TICKS[ti]));
+        }
+        wctx.textAlign = "center";
+        wctx.fillStyle = "rgba(21,39,25,.62)";
+        for(fi = 0; fi < FREQ_LBL.length; fi++){
+          wctx.fillText(FREQ_LBL[fi], padL + FREQ_POS[fi] * pw, padT + ph + 8.5 * k);
+        }
+        /* 每根柱的目标电平（dB） */
+        var gain, tMul = 1;
+        if(lcdState === "playing"){ gain = 1; }
+        else if(lcdState === "loading" || lcdState === "buffering"){ gain = .42; tMul = .55; }
+        else { gain = 0; }
+        var tt = t * tMul;
+        var env = .82 + .18 * Math.sin(tt * .0006);
+        var beat = Math.pow(Math.max(0, Math.sin(tt * .0034)), 6);
+        var slot = pw / NB, barW = Math.max(2, slot * .60);
+        var SEG = 12, segH = ph / SEG, gap = Math.max(1, 1.1 * k);
+        /* 真频谱：当前台走 audioA 且分析器就绪、正在播放时，取一帧 FFT 数据；
+           32 柱按对数频率分带（60Hz–15kHz），每带取峰值，映射到 dB 刻度 */
+        var useReal = specMode === "real" && analyser && freqData && lcdState === "playing";
+        var binHz = 0;
+        if(useReal){
+          analyser.getByteFrequencyData(freqData);
+          binHz = actx.sampleRate / 2048;
+        }
+        for(var i = 0; i < NB; i++){
+          var target;
+          if(useReal){
+            var fLo = 60 * Math.pow(250, i / NB), fHi = 60 * Math.pow(250, (i + 1) / NB);
+            var b0 = Math.max(1, Math.floor(fLo / binHz));
+            var b1 = Math.min(freqData.length, Math.max(b0 + 1, Math.round(fHi / binHz)));
+            var mx = 0;
+            for(var bn = b0; bn < b1; bn++){ if(freqData[bn] > mx) mx = freqData[bn]; }
+            target = DB_BOT + DB_SPAN * (mx / 255);
+          }else{
+            var f = i / (NB - 1);
+            var prof = 1 - .58 * Math.pow(f, 1.15) + .10 * Math.sin(f * 9.0);
+            var p = barPh[i];
+            var nz = .55 + .45 * Math.sin(tt * .0021 * p[2] + p[0]) * Math.sin(tt * .00083 * p[3] + p[1]);
+            var a01 = prof * (.32 + .78 * nz) * env + beat * (1 - f) * (1 - f) * .45 * prof;
+            if(a01 > 1) a01 = 1; if(a01 < 0) a01 = 0;
+            target = DB_BOT + (5 - DB_BOT) * a01 * gain;
+          }
+          if(reduceMotion){ barLvl[i] = target; }
+          else { barLvl[i] += (target - barLvl[i]) * (target > barLvl[i] ? .5 : .07); }
+          if(barLvl[i] > barPeak[i]) barPeak[i] = barLvl[i];
+          else { barPeak[i] -= .16; if(barPeak[i] < barLvl[i]) barPeak[i] = barLvl[i]; if(barPeak[i] < DB_BOT) barPeak[i] = DB_BOT; }
+          var x = padL + i * slot + (slot - barW) / 2;
+          for(var s = 0; s < SEG; s++){
+            var segBot = DB_BOT + s * (DB_SPAN / SEG);
+            if(barLvl[i] < segBot + .9) break;
+            wctx.fillStyle = segColor(segBot + DB_SPAN / SEG);
+            wctx.fillRect(x, padT + ph - (s + 1) * segH + gap * .5, barW, segH - gap);
+          }
+          /* 峰值保持小帽 */
+          if(barPeak[i] > DB_BOT + 1.2 && barPeak[i] > barLvl[i] + 1){
+            wctx.fillStyle = "#0d2013";
+            var py = yOf(barPeak[i]);
+            wctx.fillRect(x, py - k, barW, Math.max(1.4, 1.8 * k));
+          }
+        }
+      }
+      sizeWave();
+      window.addEventListener("resize", function(){ sizeWave(); if(reduceMotion) drawSpec(1200); });
+      if(reduceMotion){ drawSpec(1200); }
+      else { (function loop(t){ drawSpec(t || 0); requestAnimationFrame(loop); })(0); }
+
+      /* 波段键 */
+      var favBtn = document.createElement("button");
+      favBtn.className = "band"; favBtn.dataset.cat = "fav";
+      favBtn.innerHTML = '<span class="dot"></span>'+icon("heart")+'<span class="bn">我的收藏</span><span class="bf">FM '+freqOf("fav").toFixed(1)+'</span><span class="bc" id="favcount">0 个台</span>';
+      bandsEl.appendChild(favBtn);
+      function updateFavBand(){
+        var el = document.getElementById("favcount");
+        if(el) el.textContent = favs.length + " 个台";
+      }
+      var allBtn = document.createElement("button");
+      allBtn.className = "band"; allBtn.dataset.cat = "all";
+      allBtn.innerHTML = '<span class="dot"></span>'+icon("all")+'<span class="bn">全部</span><span class="bf">FM '+freqOf("all").toFixed(1)+'</span><span class="bc">'+stations.length+' 个台</span>';
+      bandsEl.appendChild(allBtn);
+      cats.forEach(function(c){
+        var b = document.createElement("button");
+        b.className = "band"; b.dataset.cat = c.id;
+        b.innerHTML = '<span class="dot"></span>'+icon(c.glyph)+'<span class="bn">'+esc(c.name)+'</span><span class="bf">FM '+freqOf(c.id).toFixed(1)+'</span><span class="bc">'+c.count+' 个台</span>';
+        bandsEl.appendChild(b);
+      });
+      bandsEl.addEventListener("click", function(e){
+        var b = e.target.closest(".band"); if(!b) return;
+        state.cat = b.dataset.cat;
+        renderBands(); renderCard(); renderList();
+        b.scrollIntoView({inline:"center", block:"nearest", behavior:"smooth"});
+      });
+      function renderBands(){
+        Array.prototype.forEach.call(bandsEl.children, function(b){
+          b.classList.toggle("on", b.dataset.cat === state.cat);
+        });
+        updateLCD();
+      }
+
+      /* 分类介绍卡 */
+      function renderCard(){
+        if(state.cat === "fav"){
+          cardEl.innerHTML = '<h2>'+icon("heart")+'我的收藏<em>'+favs.length+' SAVED</em></h2>'+
+            '<p>'+(favs.length ? '收藏的电台都在这儿，随开随听。' : '点电台行右侧的心形，就能把喜欢的台收进来。')+'</p>';
+          return;
+        }
+        if(state.cat === "all"){
+          cardEl.innerHTML = '<h2>'+icon("all")+'全部声场<em>ALL · '+stations.length+'</em></h2>'+
+            '<p>十三种声场，挑一个贴合现在状态的。</p>';
+          return;
+        }
+        var c = null;
+        cats.forEach(function(x){ if(x.id===state.cat) c=x; });
+        if(!c) return;
+        cardEl.innerHTML = '<h2>'+icon(c.glyph)+esc(c.name)+'<em>'+c.count+' STATIONS</em></h2>'+
+          '<p>'+esc(c.desc)+'</p>'+
+          '<div class="for"><b>适合：</b>'+esc(c.for)+'</div>';
+      }
+
+      /* 列表 */
+      function filtered(){
+        var q = state.q.trim().toLowerCase();
+        return stations.map(function(s,i){return {s:s,i:i};}).filter(function(o){
+          if(state.cat === "fav"){ if(!favSet[o.s.u]) return false; }
+          else if(state.cat !== "all" && o.s.cat_id !== state.cat) return false;
+          if(q && o.s.n.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+      function renderList(){
+        var rows = filtered();
+        countEl.textContent = "共 " + rows.length + " 个电台";
+        if(!rows.length){
+          if(state.cat === "fav" && !state.q.trim()){
+            listEl.innerHTML = '<li class="empty"><div class="big">还没有收藏</div>点电台行右侧的心形，把喜欢的台收进来。</li>';
+          }else{
+            listEl.innerHTML = '<li class="empty"><div class="big">没有找到</div>换个关键词，或者切到别的波段看看。</li>';
+          }
+          return;
+        }
+        var html = "";
+        rows.forEach(function(o){
+          var s = o.s, i = o.i;
+          var tech = (s.b ? s.b + " kbps" : "码率未知") + (s.c ? " · " + (COUNTRY[s.c] || s.c) : "");
+          var tags = (s.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("");
+          var isCur = i === state.current;
+          html += '<li class="st'+(isCur ? " playing" : "")+(isCur && !state.playing ? " paused-now" : "")+'" data-i="'+i+'">'+
+            '<div class="meta"><div class="name">'+esc(s.n)+
+            '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'+
+            '<div class="sub"><span class="badge">'+esc(s.cat)+'</span>'+tags+'</div>'+
+            '<div class="tech"><span>'+esc(tech)+'</span>'+(window.RadioRatings?window.RadioRatings.badge(i):'')+'</div></div>'+
+            '<button class="fav'+(isFav(s) ? " on" : "")+'" data-fav="'+i+'" aria-label="'+(isFav(s) ? "取消收藏 " : "收藏 ")+esc(s.n)+'">'+icon("heart")+'</button>'+
+            '<button class="play" data-i="'+i+'" aria-label="'+(isCur && state.playing ? "暂停" : "播放")+" "+esc(s.n)+'">'+
+            (isCur && state.playing
+              ? '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+              : '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>')+
+            '</button></li>';
+        });
+        listEl.innerHTML = html;
+      }
+      listEl.addEventListener("click", function(e){
+        var fb = e.target.closest(".fav");
+        if(fb){ toggleFav(parseInt(fb.dataset.fav, 10)); return; }
+        var li = e.target.closest(".st"); if(!li) return;
+        togglePlay(parseInt(li.dataset.i, 10));
+      });
+
+      /* 搜索 */
+      var qEl = document.getElementById("q"), qcEl = document.getElementById("qclear");
+      qEl.addEventListener("input", function(){
+        state.q = qEl.value;
+        qcEl.style.display = qEl.value ? "block" : "none";
+        renderList();
+      });
+      qcEl.addEventListener("click", function(){
+        qEl.value = ""; state.q = ""; qcEl.style.display = "none"; renderList(); qEl.focus();
+      });
+
+      /* 播放 */
+      var ptitle = document.getElementById("ptitle");
+      var pstatus = document.getElementById("pstatus");
+      var pbtn = document.getElementById("pbtn");
+      var picon = document.getElementById("picon");
+      var playerEl = document.getElementById("player");
+      var PLAY_PATH = "M8 5.5v13l11-6.5z";
+      var PAUSE_PATH = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
+
+      function setStatus(t){ pstatus.textContent = t; }
+      function syncPlayUI(){
+        picon.innerHTML = '<path d="'+(state.playing ? PAUSE_PATH : PLAY_PATH)+'"/>';
+        playerEl.classList.toggle("playing", state.playing);
+        updateLCD();
+        renderList();
+      }
+      /* 点选电台：先用 audioA（CORS 模式 + 分析器）试播——
+         A 触发 playing → CORS 成功，真频谱模式；
+         A 触发 error → CORS 失败，换 audioB 普通播放，模拟频谱模式；
+         B 也 error → 走 onErr 的"电台不可播"处理 */
+      function startStation(i){
+        var s = stations[i];
+        ensureCtx(); /* AudioContext 必须在用户点击手势里创建或恢复 */
+        specMode = "sim";
+        tryingA = true;
+        audio = audioA;
+        audioB.pause(); /* 停掉另一个元素；它的事件会被"活动元素"守卫忽略 */
+        audioA.crossOrigin = "anonymous"; /* 必须在设 src 之前 */
+        audioA.src = s.u;
+        var pr = audioA.play();
+        if(pr && pr.catch) pr.catch(function(){ /* 成败由 playing / error 事件驱动回退 */ });
+      }
+      function fallbackToB(){
+        if(!tryingA) return;
+        tryingA = false;
+        specMode = "sim";
+        if(state.current < 0) return;
+        var s = stations[state.current];
+        audio = audioB;
+        audioA.pause();
+        audioA.removeAttribute("src");
+        audioA.load();
+        audioB.src = s.u;
+        var pr = audioB.play();
+        if(pr && pr.catch) pr.catch(function(){ /* 失败由 error 事件处理 */ });
+      }
+      function togglePlay(i){
+        if(i === state.current && audio.src){
+          if(state.playing){ audio.pause(); }
+          else { ensureCtx(); audio.play().catch(onErr); }
+          return;
+        }
+        state.current = i;
+        state.failed = false;
+        lcdState = "loading";
+        var s = stations[i];
+        ptitle.textContent = s.n;
+        setStatus("正在连接…");
+        startStation(i);
+        syncPlayUI();
+        fetchNowPlaying(i);
+      }
+      function onErr(){
+        state.playing = false;
+        state.failed = true;
+        lcdState = "error";
+        setStatus("播放失败");
+        syncPlayUI();
+        toast("这个台暂时连不上，换一个试试");
+      }
+      /* 两个元素绑同一套事件处理，非活动元素的事件一律忽略 */
+      function bindAudio(el){
+        el.addEventListener("playing", function(){
+          if(el !== audio) return;
+          if(el === audioA && tryingA){ tryingA = false; specMode = analyser ? "real" : "sim"; }
+          state.playing = true;
+          state.failed = false;
+          lcdState = "playing";
+          var s = stations[state.current];
+          setStatus("正在播放 · " + (s ? s.cat : ""));
+          syncPlayUI();
+        });
+        el.addEventListener("pause", function(){
+          if(el !== audio) return;
+          state.playing = false;
+          lcdState = state.failed ? "error" : "paused";
+          if(state.current >= 0) setStatus(state.failed ? "播放失败" : "已暂停");
+          syncPlayUI();
+        });
+        el.addEventListener("waiting", function(){
+          if(el !== audio) return;
+          if(state.current >= 0){ lcdState = "buffering"; setStatus("缓冲中…"); updateLCD(); }
+        });
+        el.addEventListener("error", function(){
+          if(el !== audio) return;
+          if(el === audioA && tryingA){ fallbackToB(); return; }
+          if(state.current >= 0) onErr();
+        });
+      }
+      bindAudio(audioA);
+      bindAudio(audioB);
+      pbtn.addEventListener("click", function(){
+        if(state.current < 0){ toast("先选一个电台吧"); return; }
+        togglePlay(state.current);
+      });
+      if("mediaSession" in navigator){
+        [audioA, audioB].forEach(function(el){
+          el.addEventListener("playing", function(){
+            if(el !== audio) return;
+            var s = stations[state.current]; if(!s) return;
+            try{
+              navigator.mediaSession.metadata = new MediaMetadata({title:s.n, artist:s.cat, album:"疗愈电台 · Healing Radio"});
+            }catch(e){}
+          });
+        });
+      }
+
+      /* 音量滑杆 */
+      var volEl = document.getElementById("vol");
+      var volpct = document.getElementById("volpct");
+      function setVol(v){
+        v = Math.max(0, Math.min(1, v));
+        audioA.volume = v;
+        audioB.volume = v;
+        volEl.value = Math.round(v*100);
+        volEl.style.setProperty("--fill", (v*100)+"%");
+        volpct.textContent = Math.round(v*100)+"%";
+      }
+      volEl.addEventListener("input", function(){ setVol(volEl.value/100); });
+      setVol(0.8);
+
+      /* 睡眠定时：只在实际播放时倒计时（手动暂停即冻结计时，切台不影响）；
+         到时 4 秒内音量淡出、停止、状态复位，定时自动清除；
+         淡出途中切台、手动暂停或拖动音量，则取消淡出并恢复音量 */
+      var tbtn = document.getElementById("tbtn");
+      var tlabel = document.getElementById("tlabel");
+      var tmenu = document.getElementById("tmenu");
+      var sleepRemain = 0, sleepTotal = 0, sleepLast = 0, sleepTickId = null;
+      var sleepFading = false, fadeId = null;
+      function fmtRemain(ms){
+        var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), r = s % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+      }
+      function sleepUI(){
+        var on = sleepTotal > 0;
+        tbtn.classList.toggle("on", on);
+        tlabel.textContent = sleepFading ? "淡出" : (on ? fmtRemain(Math.max(0, sleepRemain)) : "定时");
+        Array.prototype.forEach.call(tmenu.querySelectorAll("button[data-min]"), function(b){
+          b.classList.toggle("on", sleepTotal > 0 && parseInt(b.dataset.min, 10) * 60000 === sleepTotal);
+        });
+      }
+      function stopTick(){ if(sleepTickId){ clearInterval(sleepTickId); sleepTickId = null; } }
+      function clearSleep(){
+        stopTick();
+        sleepRemain = 0; sleepTotal = 0; sleepFading = false;
+        sleepUI();
+      }
+      function cancelFade(restore){
+        if(fadeId){ clearInterval(fadeId); fadeId = null; }
+        if(sleepFading && restore) setVol(volEl.value / 100);
+        sleepFading = false;
+      }
+      function sleepTick(){
+        var now = Date.now(), dt = now - sleepLast;
+        sleepLast = now;
+        if(sleepRemain > 0 && !audio.paused && state.current >= 0){
+          sleepRemain -= dt;
+          if(sleepRemain <= 0){
+            sleepRemain = 0;
+            startFadeOut();
+            return;
+          }
+        }
+        sleepUI();
+      }
+      function startFadeOut(){
+        stopTick();
+        sleepFading = true;
+        sleepUI();
+        var startVol = audio.volume, t0 = Date.now(), DUR = 4000, atStation = state.current;
+        fadeId = setInterval(function(){
+          if(state.current !== atStation || audio.paused){
+            cancelFade(true);
+            clearSleep();
+            return;
+          }
+          var p = (Date.now() - t0) / DUR;
+          if(p >= 1){
+            cancelFade(false);
+            audio.pause();
+            setVol(volEl.value / 100);
+            sleepRemain = 0; sleepTotal = 0;
+            sleepUI();
+            setTimeout(function(){ setStatus("定时结束，已停止"); }, 60);
+            toast("定时结束，晚安");
+            return;
+          }
+          audio.volume = startVol * (1 - p);
+        }, 100);
+      }
+      function setSleep(min){
+        closeMenu();
+        cancelFade(true);
+        if(min > 0){
+          sleepRemain = sleepTotal = min * 60000;
+          sleepLast = Date.now();
+          stopTick();
+          sleepTickId = setInterval(sleepTick, 250);
+          toast("已设定 " + min + " 分钟后停止播放");
+        }else{
+          clearSleep();
+          toast("已取消定时");
+        }
+        sleepUI();
+      }
+      function openMenu(){ tmenu.classList.add("show"); tbtn.setAttribute("aria-expanded", "true"); }
+      function closeMenu(){ tmenu.classList.remove("show"); tbtn.setAttribute("aria-expanded", "false"); }
+      tbtn.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(tmenu.classList.contains("show")) closeMenu(); else openMenu();
+      });
+      tmenu.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-min]"); if(!b) return;
+        setSleep(parseInt(b.dataset.min, 10));
+      });
+      document.addEventListener("click", function(e){
+        if(!e.target.closest("#tmenu") && !e.target.closest("#tbtn")) closeMenu();
+      });
+      volEl.addEventListener("input", function(){
+        if(sleepFading){ cancelFade(true); clearSleep(); }
+      });
+      sleepUI();
+
+      updateFavBand();
+      renderBands(); renderCard(); renderList();
+    })();
+    </script>
+    <script>
+      /* PWA：注册 Service Worker（需 HTTPS 环境；注册失败静默，不影响页面使用） */
+      if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+        window.addEventListener("load", function(){
+          navigator.serviceWorker.register("sw.js").catch(function(){});
+        });
+      }
+    </script>
+  </body>
+</html>
